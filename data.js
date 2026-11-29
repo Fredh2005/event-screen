@@ -1,7 +1,7 @@
 // The screen. This is the only file a refresh edits. index.html renders it;
 // build.py adds live quotes on the way to site/.
 window.__SCREEN__ = {
- "asof": "2026-11-22",
+ "asof": "2026-11-29",
  "names": [
   {
    "id": "vsvs",
@@ -19,10 +19,10 @@ window.__SCREEN__ = {
     "cap": null,
     "asof": null
    },
-   "date": "2026-11-24",
-   "when": "5.00pm, 24 Nov 2026",
-   "event": "Rule 2.6 deadline, extended once — RHI Magnesita must announce a firm offer or walk away",
-   "close": "On RHI Magnesita's Rule 2.7 firm offer or a Rule 2.8 statement that it will not bid — 5pm on 24 Nov at the latest, earlier if it walks.",
+   "date": "2026-11-30",
+   "when": "5.00pm, 30 Nov 2026",
+   "event": "Rule 2.6 deadline, extended twice — RHI Magnesita must announce a firm offer or walk away",
+   "close": "On RHI Magnesita's Rule 2.7 firm offer or a Rule 2.8 statement that it will not bid — 5pm on 30 Nov at the latest, earlier if it walks, later again if the board asks and the Panel consents.",
    "down": {
     "v": 373.5,
     "w": "Undisturbed close on 28 Sep 2026, back-solved from the stated 47% premium to RHI Magnesita's 549p headline value"
@@ -45,191 +45,15 @@ window.__SCREEN__ = {
     "clarity": 10,
     "evid": 8,
     "spof": 7,
-    "slip": 7
+    "slip": 8
    },
    "about": "London-listed molten-metal flow engineering group: refractory linings and flow-control systems sold to steelmakers and foundries, around 10,000 people across forty-odd countries. FTSE 250. In an offer period since 29 Sep 2026, when the board confirmed approaches from RHI Magnesita, the Vienna-run, London-listed refractories group that is its largest competitor.",
-   "implied": "The upside here is a package, not a price. 470p of it is cash; the rest is 0.028 of an RHI Magnesita share for each Vesuvius share, so the number on this card moves with the acquirer's own quote — 549p on RHI Magnesita's 28 Sep close, 551p on its one-month VWAP to 27 Aug, the same proposal measured on two different days. What the market has to price is not whether the Vesuvius board wants the money. It is whether the competition authorities will let the two largest refractories groups combine, and that is exactly what the two sides have spent the extension negotiating.",
-   "setup": "RHI Magnesita approached Vesuvius repeatedly through 2026 and the board confirmed the talks on 29 Sep in response to media speculation, which opened the offer period. The latest proposal, dated 27 Aug 2026, is 470p in cash plus 0.28 new RHI Magnesita shares for every 10 Vesuvius shares, with Vesuvius holders keeping the 7.1p interim dividend. RHI Magnesita valued that at 549p on its own 28 Sep close — a 47% premium to the Vesuvius close that day, 48% to the one-month VWAP and 38% to the three-month VWAP; Vesuvius puts it at 551p using the acquirer's one-month VWAP to 27 Aug. The original Rule 2.6 deadline of 27 Oct was extended with the Panel's consent to 5pm on 24 Nov, on the stated basis that reasonable progress had been made on execution risk, including a headline agreement on a disposal revenue threshold for remedies and on a related reverse break fee. Cevian has extended its irrevocable undertaking in support of an RHI Magnesita offer to run to the new deadline.",
-   "bull": "The two sides have stopped arguing about price and started drafting remedies. A headline agreement on how much revenue would be divested, and on a reverse break fee that pays Vesuvius if the clearances fail, is the sort of detail boards only negotiate when they expect to sign. Cevian has rolled its irrevocable forward to the new deadline rather than letting it lapse.",
-   "bear": "This is a horizontal combination of the two largest refractories groups, which is why the remedy conversation has taken three months rather than three weeks. A disposal threshold agreed in principle is not a clearance, and if RHI Magnesita concludes the divestments cost more than the synergies it walks, Rule 2.8 locks it out for six months and the premium unwinds toward the undisturbed price. Half the consideration is also paper in the acquirer, so the upside level falls if RHI Magnesita's shares fall — without the deal changing at all.",
-   "kill": "A Rule 2.8 statement of no intention to bid. Or a second extension past 24 Nov with no disposal package named: the first was granted on the stated basis of progress on execution risk, so a further one disclosing nothing more would say the remedies are the obstacle.",
+   "implied": "The upside here is a package, not a price. 470p of it is cash; the rest is 0.028 of an RHI Magnesita share for each Vesuvius share, so the number on this card moves with the acquirer's own quote — 549p on RHI Magnesita's 28 Sep close, 551p on its one-month VWAP to 27 Aug, the same proposal measured on two different days. The card's kill fact half-fired on 24 Nov: a second extension was granted, but with the disposal threshold and the reverse break fee described as in the final stages of documentation rather than left unmentioned. The second extension also bought six days where the first bought four weeks. What the market has to price is not whether the Vesuvius board wants the money. It is whether the competition authorities will let the two largest refractories groups combine, and what the divestments needed to get there cost.",
+   "setup": "RHI Magnesita approached Vesuvius repeatedly through 2026 and the board confirmed the talks on 29 Sep in response to media speculation, which opened the offer period. The latest proposal, dated 27 Aug 2026, is 470p in cash plus 0.28 new RHI Magnesita shares for every 10 Vesuvius shares, with Vesuvius holders keeping the 7.1p interim dividend. RHI Magnesita valued that at 549p on its own 28 Sep close — a 47% premium to the Vesuvius close that day, 48% to the one-month VWAP and 38% to the three-month VWAP; Vesuvius puts it at 551p using the acquirer's one-month VWAP to 27 Aug. The original Rule 2.6 deadline of 27 Oct was extended with the Panel's consent to 5pm on 24 Nov, on the stated basis that reasonable progress had been made on execution risk, including a headline agreement on a disposal revenue threshold for remedies and on a related reverse break fee. On 24 Nov, the deadline day itself, it was extended a second time with the Panel's consent, to 5pm on 30 Nov 2026, so that due diligence and the transaction documents could be completed; that announcement said the disposal revenue threshold and the reverse break fee were in the final stages of documentation, that financial and commercial terms remained under discussion, that there is no certainty a firm offer will be made, and that the deadline may be extended again with the Panel's consent. Cevian extended its irrevocable undertaking in support of an RHI Magnesita offer to run to the put-up-or-shut-up deadline when the first extension was granted; no separate expiry has been published since.",
+   "bull": "The second extension bought six days rather than another month, and the stated reason narrowed from progress on execution risk to completing due diligence and the transaction documents, with the disposal threshold and the reverse break fee described as in the final stages of documentation. That is the language of a deal waiting for signatures. Cevian rolled its irrevocable forward rather than letting it lapse.",
+   "bear": "This is a horizontal combination of the two largest refractories groups, which is why the remedy conversation has taken three months rather than three weeks. A disposal threshold agreed in principle is not a clearance, the 24 Nov announcement said in terms that financial and commercial terms remain under discussion and that there is no certainty of a firm offer, and it reserved the right to extend again. If RHI Magnesita concludes the divestments cost more than the synergies it walks, Rule 2.8 locks it out for six months and the premium unwinds toward the undisturbed price. Half the consideration is also paper in the acquirer, so the upside level falls if RHI Magnesita's shares fall — without the deal changing at all.",
+   "kill": "A third extension of the deadline, or a Rule 2.8 statement from RHI Magnesita. Two extensions have now been granted on the stated basis that the documents are nearly finished; a third would say the remedies package rather than the paperwork is the disagreement.",
    "angle": "Mixed consideration is where spread arithmetic quietly goes wrong. Two-thirds of this is cash at a fixed 470p and the rest is acquirer paper, so the ‘offer price’ is a figure that changes every day the deal is live, which is why the level on this card is a formula the page resolves rather than a number someone typed in."
-  },
-  {
-   "id": "mcg",
-   "ticker": "LSE: MCG",
-   "name": "Mobico Group",
-   "type": "bid",
-   "market": "UK",
-   "symbol": "MCG.L",
-   "unit": "GBp",
-   "snapshot": {
-    "price": null,
-    "high52": null,
-    "low52": null,
-    "adv": null,
-    "cap": null,
-    "asof": null
-   },
-   "date": "2026-11-26",
-   "when": "Scheme document due by 26 Nov 2026",
-   "event": "Scheme document on Leita Mobility's 46p firm offer, which fixes the meeting dates",
-   "close": "The scheme document, due by 26 Nov — 28 days after the 29 Oct Rule 2.7 announcement — sets the Court Meeting and General Meeting dates. The position is over at those meetings; completion is guided to the first half of 2027.",
-   "down": {
-    "v": 29.7,
-    "w": "Closing price on 20 Oct 2026, the last business day before the offer period began, as stated in the Rule 2.7 announcement"
-   },
-   "up": {
-    "v": 46,
-    "w": "Leita Mobility's recommended cash offer under Rule 2.7, announced 29 Oct 2026"
-   },
-   "endpointBasis": "contractual",
-   "basisNote": "A firm Rule 2.7 offer price against the undisturbed close stated in that same announcement",
-   "judgement": {
-    "clarity": 7,
-    "evid": 10,
-    "spof": 6,
-    "slip": 5
-   },
-   "about": "The former National Express: Birmingham-based operator of coaches and buses in the UK and Spain and of school buses in North America, renamed in 2023. A FTSE 250 constituent that has spent three years working through a US school-bus problem, a Spanish disposal and a suspended dividend, and that carries more than £1bn of net debt against an equity value of about £308m at the offer price. In an offer period since 21 Oct 2026 and the subject of a firm recommended offer since 30 Oct.",
-   "implied": "The 18 November put-up-or-shut-up date this card was built on never arrived: the offer was firmed up more than a fortnight early, and the shares rose about 11% on it. What was a question about whether a price would appear is now a question about a scheme completing, and the gap that remains is paying for conditions rather than intentions. It is also paying for the shape of the thing: a buyer of £308m of equity is taking on an enterprise of about £2.3bn, so most of what changes hands is debt.",
-   "setup": "Mobico announced on 21 Oct 2026 a non-binding 46p cash proposal from Autobuses de León, whose CMC Group arm — the Cosmen family vehicle — was already Mobico's largest shareholder at about 26%, alongside Asterion Industrial Partners' Fund III. Terms were then agreed: a firm Rule 2.7 offer from Leita Mobility, dated 29 Oct 2026, at 46p cash, valuing the equity at about £308m and the enterprise at about £2.32bn — a 55.1% premium to the 29.7p close on 20 Oct, the last business day before the offer period began. That date fixes the Code's 28-day clock for posting the scheme document at 26 Nov 2026 unless the Panel agrees a later time; the announcement says the document and the notices of both meetings will be despatched inside that window, with the General Meeting held directly after the Court Meeting. The independent directors recommend the offer unanimously. Irrevocable commitments cover about 26.4% of the shares, but about 26.2% of that is held by parties that cannot vote at the Court Meeting, so the undertakings that count toward the scheme's majorities amount to roughly 0.2%. The structure is a court-sanctioned scheme, subject to customary regulatory approvals, though Leita retains the right to switch to a takeover offer with the necessary consents. Completion is guided to the first half of 2027.",
-   "bull": "Firmed up more than a fortnight before the deadline by a bidder that already owns a quarter of the company and knows the assets better than anyone outside the boardroom, with an infrastructure fund alongside it and a unanimous recommendation from the independent directors. The kill fact on the earlier version of this card — a deadline extension granted with no agreed price — did not fire; the opposite happened.",
-   "bear": "A 26% holder buying the rest is not an auction: there is no second bidder and a controlling shareholder has little reason to raise. The votes that matter are also thinner than they look, because the concert party's quarter of the register is committed to the deal but cannot vote at the Court Meeting — so a scheme needing 75% by value of the shares voted depends on the rest of the register turning out, which is the problem that adjourned Gamma's first pair of meetings last month. Behind that sits a regulatory and court timetable on a group operating in the UK, Spain and North America with roughly £2bn of debt inside the enterprise value, and completion not guided until the first half of 2027. If a condition fails, the reference is the 29.7p close of a fortnight before the approach — about a third below the offer.",
-   "kill": "The scheme document not being posted by 26 Nov, or a Panel consent to extend that deadline. On a firm offer at an agreed price, a delay in the paperwork is about a condition rather than about the number.",
-   "angle": "This card changed category rather than price: an indicative proposal became a contractual pair the moment the Rule 2.7 announcement landed, and the breakeven on the page stopped being a guess. Watching a name cross from indicative to contractual is the clearest illustration of why the screen distinguishes the two at all."
-  },
-  {
-   "id": "bbio",
-   "ticker": "NASDAQ: BBIO",
-   "name": "BridgeBio Pharma",
-   "type": "reg",
-   "market": "US",
-   "symbol": "BBIO",
-   "unit": "USD",
-   "snapshot": {
-    "price": 67.0649,
-    "high52": 93.415,
-    "low52": 48.78,
-    "adv": 3000000.0,
-    "cap": "$13.1bn",
-    "asof": "2026-09-18T16:30:00+01:00"
-   },
-   "date": "2026-11-27",
-   "when": "27 Nov 2026",
-   "event": "PDUFA target action date — BBP-418 in limb-girdle muscular dystrophy type 2I/R9 (priority review)",
-   "close": "On the FDA decision, 27 Nov.",
-   "down": {
-    "v": 48.78,
-    "w": "52-week low, before Attruby launch traction"
-   },
-   "up": {
-    "v": 93.415,
-    "w": "52-week high, set on Attruby launch momentum"
-   },
-   "judgement": {
-    "clarity": 10,
-    "evid": 5,
-    "spof": 3,
-    "slip": 3
-   },
-   "about": "Palo Alto genetic-disease company with one commercial product, Attruby (acoramidis) for ATTR cardiomyopathy, approved in the US, EU, Japan and UK, and a sequence of late-stage rare-disease filings behind it. Roughly 1,000 staff and a $13bn market cap; the events are a pipeline sequence, not a single bet.",
-   "implied": "The decision is five days away and nothing in the file has moved: priority review, no advisory committee planned, and an orphan indication with no approved therapy. What this card has always said is that the asymmetry is modest by construction — a $13bn company whose lead product is already launched and growing does not re-rate much on a small label, however the letter reads. The October cardiac data from FORTIFY is the only new evidence since the filing, and the events here are a pipeline sequence rather than a single bet.",
-   "setup": "BBP-418 NDA accepted with priority review and a PDUFA date of 27 Nov 2026 for LGMD2I/R9, a disease with no approved therapy; the FDA has said it is not currently planning an advisory committee. Encaleret in ADH1 follows on 8 May 2027, and infigratinib in achondroplasia is awaiting a filing decision. Attruby sales are the base under all of it. On 5 Oct the company reported exploratory cardiac data from FORTIFY: among patients with elevated high-sensitivity troponin I, all of those on BBP-418 were back in the normal range by month 12, against 40% on placebo.",
-   "bull": "Priority review on an orphan indication with no competition, from a company that has now been through the FDA process successfully with acoramidis. Three staggered decisions inside nine months means the risk is spread rather than concentrated. The October cardiac read adds a disease-modification argument to a filing that had already met all primary and secondary endpoints at the pre-specified 12-month interim.",
-   "bear": "Rare-disease launches are slow and a $13bn valuation already assumes several of them. LGMD2I is small; approval alone will not move a stock this size much, so the asymmetry is modest by construction.",
-   "kill": "A review extension or an advisory committee for BBP-418, or a change in the encaleret PDUFA date — both would suggest the FDA relationship has cooled.",
-   "angle": "The useful pairing is with the other regulatory names on this page — Cogent, Vanda, Praxis — where the event type is identical and the risk scores are not. Three staggered decisions inside nine months is a different object from one, and that difference lives in the single-point-of-failure bar rather than in anything anyone believes about the drug.",
-   "endpointBasis": "indicative",
-   "basisNote": "Both endpoints are 52-week extremes: historical references, not outcomes of this event"
-  },
-  {
-   "id": "pypd",
-   "ticker": "NASDAQ: PYPD",
-   "name": "PolyPid",
-   "type": "reg",
-   "market": "IL",
-   "symbol": "PYPD",
-   "unit": "USD",
-   "snapshot": {
-    "price": 5.205,
-    "high52": 5.73,
-    "low52": 3.06,
-    "adv": 193000.0,
-    "cap": "$99m",
-    "asof": "2026-09-18T16:30:00+01:00"
-   },
-   "date": "2026-11-28",
-   "when": "28 Nov 2026",
-   "event": "PDUFA target action date — D-PLEX100 NDA in abdominal colorectal surgery (priority review)",
-   "close": "On the FDA decision, 28 Nov.",
-   "down": {
-    "v": 3.06,
-    "w": "52-week low, before the SHIELD II data and the Azurity deal"
-   },
-   "up": {
-    "v": 5.73,
-    "w": "52-week high, set on the NDA acceptance"
-   },
-   "judgement": {
-    "clarity": 10,
-    "evid": 4,
-    "spof": 10,
-    "slip": 4
-   },
-   "about": "Petah Tikva, Israel drug-delivery company. D-PLEX100 is a polymer-lipid matrix placed in the surgical wound that releases antibiotic locally for weeks, aimed at preventing surgical site infection after colorectal surgery. NDA under priority review; US and Canada commercial rights licensed to Azurity in July for $30m of upfront and near-term milestones. $99m market cap.",
-   "implied": "A $99m company with a priority-review PDUFA the FDA accepted a quarter ahead of the company's own guidance and with no filing issues, now six days out. The reference levels understate the move in both directions: a 52-week high of $5.73 set on the NDA acceptance is not what an approved product with a paying partner is worth, and a $3.06 low predates both the SHIELD II data and the Azurity deal. What this card is really about is whether the line can be traded at all.",
-   "setup": "NDA accepted 27 Jul 2026 with priority review and a PDUFA date of 28 Nov 2026, a quarter ahead of the company's own guidance. Acceptance triggered a $15m milestone from Azurity, completing $30m of upfront and near-term payments. The EMA has since validated the European marketing authorisation application, and Azurity is guiding to a US launch in early 2027. On the third-quarter call on 11 Nov 2026 the company said all scheduled FDA interactions remained on track and aligned with the goal date and that labelling discussions were under way; asked about the pre-approval inspection, the chief executive declined to comment on its timing or status.",
-   "bull": "Priority review, no filing issues, a commercial partner already contracted and paying, and a large addressable procedure volume. An approval converts the company from a binary into a royalty stream, which is a different valuation model entirely.",
-   "bear": "$1m a day of trading volume with a 2% quoted spread means getting size on is slow and getting out on a CRL is slower. Drug-device combinations with novel matrices draw manufacturing scrutiny, and the one question management would not answer in November was the status of the pre-approval inspection. The company has one shot.",
-   "kill": "A review extension, a manufacturing inspection finding, or an equity raise announced before the date — with Azurity paying milestones, a raise would say the company does not expect the approval milestone to arrive on time.",
-   "angle": "The liquidity score is the whole conversation on this one. The event is attractive; the instrument is not. Knowing when to pass on a good event because the line cannot be traded is a more senior answer than finding it.",
-   "endpointBasis": "indicative",
-   "basisNote": "Both endpoints are 52-week extremes: historical references, not outcomes of this event"
-  },
-  {
-   "id": "cogt",
-   "ticker": "NASDAQ: COGT",
-   "name": "Cogent Biosciences",
-   "type": "reg",
-   "market": "US",
-   "symbol": "COGT",
-   "unit": "USD",
-   "snapshot": {
-    "price": 32.08,
-    "high52": 43.73,
-    "low52": 11.6,
-    "adv": 2200000.0,
-    "cap": "$5.48bn",
-    "asof": "2026-09-18T16:30:00+01:00"
-   },
-   "date": "2026-11-30",
-   "when": "30 Nov 2026, then 30 Dec",
-   "event": "PDUFA for bezuclastinib in GIST, with a second decision a month later",
-   "close": "On the GIST decision, 30 Nov. The NonAdvSM decision on 30 Dec is a separate trade.",
-   "down": {
-    "v": 11.6,
-    "w": "52-week low, before the 152% twelve-month re-rate"
-   },
-   "up": {
-    "v": 43.73,
-    "w": "52-week high, set earlier in 2026"
-   },
-   "judgement": {
-    "clarity": 9,
-    "evid": 5,
-    "spof": 5,
-    "slip": 4
-   },
-   "about": "Waltham, Massachusetts precision-oncology company developing bezuclastinib, a selective KIT inhibitor, across gastrointestinal stromal tumours and systemic mastocytosis. Three NDAs filed or accepted, no approved product yet, $5.5bn market cap.",
-   "implied": "Three staggered PDUFAs across KIT-driven diseases means this is a sequence, not a single binary, which is why the risk score sits below the other regulatory names despite a similar setup. The first of the three is eight days away. The third-quarter report on 5 Nov restated the 30 Nov date with launch preparation under way, and guides cash as sufficient into late 2028 — past all three action dates, so none of them has to be financed on the result of the one before it.",
-   "setup": "NDAs under review for bezuclastinib across three indications: GIST with a 30 Nov 2026 target date, Non-Advanced Systemic Mastocytosis on 30 Dec 2026, and Advanced Systemic Mastocytosis, accepted on 15 Sep with a 29 Jun 2027 date. The GIST application covers bezuclastinib with sunitinib in imatinib-resistant or intolerant disease, was submitted under the FDA's Real-Time Oncology Review programme and carries Breakthrough Therapy designation; at acceptance the company said the FDA did not plan an advisory committee and had identified no review issues. The third-quarter report on 5 Nov 2026 restated the 30 Nov date, described launch preparation, and guided cash as sufficient into late 2028.",
-   "bull": "Three shots rather than one. A GIST approval de-risks the platform ahead of the larger NonAdvSM indication a month later, the pullback into the date has already removed some of the froth, and the company guides its cash as sufficient into late 2028 — through all three potential approvals, so none of them has to be financed on the result of the one before it.",
-   "bear": "A $5.5bn valuation on a company with no approved product means a lot is already assumed. A miss on the first of three would re-rate the other two at the same time.",
-   "kill": "Any FDA communication extending a review or requesting an advisory committee — either would push the sequence past your window.",
-   "angle": "The contrast worth drawing is with the single-asset regulatory names on this page — Hansa, Mineralys, PolyPid — where one decision is the whole company. Three staggered dates across KIT-driven diseases is why this card's single-point-of-failure bar sits mid-scale while theirs are pinned at the top, and that decomposition travels further than a view on the drug.",
-   "endpointBasis": "indicative",
-   "basisNote": "Both endpoints are 52-week extremes: historical references, not outcomes of this event"
   },
   {
    "id": "ulbi",
@@ -294,7 +118,7 @@ window.__SCREEN__ = {
    "date": "2026-12-04",
    "when": "10.00am Melbourne, 4 Dec 2026",
    "event": "Scheme Meeting on Brookfield's US$3.38 cash scheme",
-   "close": "At the Scheme Meeting on 4 Dec, where the resolution carries its 75% of votes cast and its majority in number or does not. The second court hearing is expected at 10.15am Melbourne on 7 Dec, three days later, with implementation after it and still conditional on FIRB.",
+   "close": "At the Scheme Meeting on 4 Dec, where the resolution carries its 75% of votes cast and its majority in number or does not. The second court hearing is expected at 10.15am Melbourne on 7 Dec, three days later, with implementation on 18 Dec under the booklet timetable.",
    "down": {
     "v": 3.61,
     "w": "Undisturbed close before the approach, back-solved from the stated 31.5% premium to the A$4.75 announcement-day equivalent of the consideration"
@@ -312,15 +136,15 @@ window.__SCREEN__ = {
    "judgement": {
     "clarity": 10,
     "evid": 9,
-    "spof": 4,
+    "spof": 3,
     "slip": 3
    },
    "about": "Maker of plumbing fittings and water-control products, run out of Atlanta and Brisbane: SharkBite push-to-connect fittings, Cash Acme valves, John Guest. Most of the revenue is US repair and remodel rather than new build. An ASX 200 constituent. Signed a binding scheme implementation deed with Brookfield on 16 Sep 2026 after four rounds of bidding.",
-   "implied": "The consideration is US$3.38, not a round Australian number, and that is the character of this one: a holder of the Australian line owns the deal and the currency at the same time. At the 0.7122 rate prevailing on 15 Sep the package was A$4.75; every cent the Australian dollar falls lifts the Australian-dollar level and every cent it rises cuts it, with the scheme untouched either way. The vote is the smaller question. The go-shop window closed on 16 Oct without a rival bid, the board's recommendation is unanimous, and the booklet records the ACCC, US and German clearances as already satisfied — so what is left is one regulator and a fortnight.",
-   "setup": "Brookfield signed a binding scheme implementation deed on 16 Sep 2026 at US$3.38 cash a share — an enterprise value of about US$2.9bn, roughly 12.1x FY26 EBITDA, a 31.5% premium to the undisturbed price and 43.0% to the six-month VWAP, and A$4.75 at the 0.7122 exchange rate prevailing on 15 Sep. The deed carried a go-shop period, which closed at 11.59pm Melbourne time on 16 Oct with no competing proposal; the board then reaffirmed its unanimous recommendation. The scheme booklet was registered with ASIC on 30 Oct and the Scheme Meeting is at 10.00am Melbourne time on 4 Dec 2026, with voting entitlement fixed at 7.00pm on 2 Dec. The booklet puts the second court hearing at 10.15am Melbourne on 7 Dec. It also states that as at its date the ACCC, Hart-Scott-Rodino and German regulatory approval conditions precedent have been satisfied, and that Bidco has submitted the relevant applications for FIRB approval; FIRB, that hearing and implementation remain. The consideration also accrues a further 0.0263 US cents a share for each day after 31 Mar 2027, so a timetable that slips past the end of March pays a little for the wait.",
-   "bull": "A four-round auction that ended in a signed deed, a go-shop that found nobody better, and a unanimous board behind it. The concentration question has now been answered in three jurisdictions — the ACCC, the United States and Germany have all cleared it per the booklet — which leaves a foreign-investment screen on a plumbing fittings business and a court date. The buyer is a single infrastructure acquirer rather than a consortium that has to hold together.",
-   "bear": "FIRB still has to clear it and the timetable puts the second court hearing three days after the vote, which leaves no room at all if it is slow. The larger exposure for a sterling-based holder has nothing to do with the deal: this is a US dollar price on an Australian dollar line in a pound-denominated account, so two exchange rates sit between the announcement and the money. If the scheme fails the reference is a price a third below the consideration.",
-   "kill": "FIRB approval not being in hand before the second court hearing, or the independent expert qualifying or withdrawing its conclusion before the meeting.",
+   "implied": "The consideration is US$3.38, not a round Australian number, and that is the character of this one: a holder of the Australian line owns the deal and the currency at the same time. At the 0.7122 rate prevailing on 15 Sep the package was A$4.75; every cent the Australian dollar falls lifts the Australian-dollar level and every cent it rises cuts it, with the scheme untouched either way. The vote is now the smaller question. The go-shop window closed on 16 Oct without a rival bid, the board's recommendation is unanimous, every regulatory condition including FIRB has been satisfied, and the largest holder has said how it intends to vote — so what is left is a meeting, a court date and a fortnight.",
+   "setup": "Brookfield signed a binding scheme implementation deed on 16 Sep 2026 at US$3.38 cash a share — an enterprise value of about US$2.9bn, roughly 12.1x FY26 EBITDA, a 31.5% premium to the undisturbed price and 43.0% to the six-month VWAP, and A$4.75 at the 0.7122 exchange rate prevailing on 15 Sep. The deed carried a go-shop period, which closed at 11.59pm Melbourne time on 16 Oct with no competing proposal; the board then reaffirmed its unanimous recommendation. The scheme booklet was registered with ASIC on 30 Oct and the Scheme Meeting is at 10.00am Melbourne time on 4 Dec 2026, with voting entitlement fixed at 7.00pm on 2 Dec. The booklet puts the second court hearing at 10.15am Melbourne on 7 Dec. It also states that as at its date the ACCC, Hart-Scott-Rodino and German regulatory approval conditions precedent have been satisfied, and that Bidco has submitted the relevant applications for FIRB approval. That last condition has since been satisfied: Reliance announced that Bidco had received written confirmation that the Treasurer has no objections, which leaves the vote, the court hearing and implementation, the last of which the booklet timetable puts at 18 Dec 2026. AustralianSuper, holding about 18.49%, has said it intends to vote in favour in the absence of a superior proposal. The consideration also accrues a further 0.0263 US cents a share for each day after 31 Mar 2027, so a timetable that slips past the end of March pays a little for the wait.",
+   "bull": "A four-round auction that ended in a signed deed, a go-shop that found nobody better, and a unanimous board behind it. The concentration question has been answered in three jurisdictions and the foreign-investment screen has now cleared as well, so what remains is a vote in which AustralianSuper's 18.49% is already declared in favour and a court hearing three days later. The buyer is a single infrastructure acquirer rather than a consortium that has to hold together.",
+   "bear": "With every regulatory condition satisfied there is not much left to be paid for, which is the other way of saying the remaining return is small and the remaining risk is a turnout and a court date. The shares have run to a 20-month high into the vote. The larger exposure for a sterling-based holder has nothing to do with the deal: this is a US dollar price on an Australian dollar line in a pound-denominated account, so two exchange rates sit between the announcement and the money. If the scheme fails the reference is a price a third below the consideration.",
+   "kill": "The Scheme Meeting being adjourned, or the independent expert qualifying or withdrawing its conclusion before it. With every regulatory condition satisfied and the largest holder declared in favour, what is left that can break this is the turnout and the court.",
    "angle": "A cross-currency scheme is the cleanest case on the screen of a payoff that is not a number. The upside level here is a formula the page resolves from the live exchange rate, which is the only honest way to write down a price fixed in a currency the shareholder does not hold."
   },
   {
@@ -361,7 +185,7 @@ window.__SCREEN__ = {
    },
    "about": "Aberdeen-based rental and solutions business for subsea survey and inspection equipment — remotely operated vehicles, sonar, positioning kit — serving offshore wind and oil and gas. AIM-listed since 2021, and in an offer period since 23 Sep 2026 that ran through three rejected approaches before terms were agreed.",
    "implied": "The dated checkpoint this card was built on passed in the holder's favour, and early: the scheme document was posted on 12 Nov, six days inside the Code's 28-day deadline, and it fixes the vote. The Court Meeting is at 2.00pm on 7 Dec and the General Meeting at 2.15pm. What is left to price is two majorities and a court hearing on a recommended cash offer at 615p against a share that closed at 340p in September.",
-   "setup": "Ember Infrastructure's Pine Acquisition UK Bidco announced a firm Rule 2.7 offer on 21 Oct 2026 — the last day of its put-up-or-shut-up window — at 615p cash, valuing the equity at about £505m fully diluted and an 80.9% premium to the 340p close on 22 Sep, the last business day before the offer period began. Two earlier proposals had been rejected. The board recommends it unanimously and Bidco holds irrevocable undertakings from the directors who own shares, over about 2.3% of the share capital. The scheme document was published and posted on 12 Nov 2026, inside the Code's 28-day window, and filed with the National Storage Mechanism. It convenes the Court Meeting for 2.00pm and the General Meeting for 2.15pm on 7 Dec 2026 at the offices of Ashurst Perkins Coie UK LLP in London, with the proxy and electronic voting deadlines at 2.00pm and 2.15pm on 3 Dec and a voting record time of 6.00pm that day. The Court Meeting needs a majority in number representing 75% or more in value of the shares voted and the General Meeting a special resolution. The timetable then lists the sanction hearing as soon as practicable after the conditions are satisfied, the last day of dealings on the following business day, the effective date two business days after the hearing, delisting by the day after that, and payment of the consideration within 14 days of the effective date. Completion is guided to late in Q4 2026 or early in Q1 2027.",
+   "setup": "Ember Infrastructure's Pine Acquisition UK Bidco announced a firm Rule 2.7 offer on 21 Oct 2026 — the last day of its put-up-or-shut-up window — at 615p cash, valuing the equity at about £505m fully diluted and an 80.9% premium to the 340p close on 22 Sep, the last business day before the offer period began. Two earlier proposals had been rejected. The board recommends it unanimously and Bidco holds irrevocable undertakings from the directors who own shares, over about 2.3% of the share capital. The scheme document was published and posted on 12 Nov 2026, inside the Code's 28-day window, and filed with the National Storage Mechanism. It convenes the Court Meeting for 2.00pm and the General Meeting for 2.15pm on 7 Dec 2026 at the offices of Ashurst Perkins Coie UK LLP in London, with the proxy and electronic voting deadlines at 2.00pm and 2.15pm on 3 Dec and a voting record time of 6.00pm that day. The Court Meeting needs a majority in number representing 75% or more in value of the shares voted and the General Meeting a special resolution. The timetable then lists the sanction hearing as soon as practicable after the conditions are satisfied, the last day of dealings on the following business day, the effective date two business days after the hearing, delisting by the day after that, and payment of the consideration within 14 days of the effective date. Sun Mountain Partners, holding 1.43%, has publicly urged the board to reject the offer — far short of the 25% by value that could block the Court Meeting. The long stop date is 21 Feb 2027 and completion is guided to late in Q4 2026 or early in Q1 2027.",
    "bull": "Recommended cash at an 81% premium, a bidder that came back three times, and a shareholder base that has just watched the price nearly double. Schemes with those features carry their votes.",
    "bear": "The interesting part of this one has already happened. From here it is a timetable, and the way it goes wrong is slowly — a vote adjourned on turnout, a condition that takes longer than guided. Schemes with an 81% premium do not usually fail their meetings, but the scheme document also puts no date on the sanction hearing, only 'as soon as practicable', which is the one step a reader cannot diarise. A counterbid is the only route to a better price and nobody has appeared in the month since the firm offer.",
    "kill": "The 7 December meetings being adjourned, or the published timetable moving. On a firm offer at an agreed price with the document already posted, a delay now is about a condition rather than about the number.",
@@ -429,31 +253,31 @@ window.__SCREEN__ = {
    },
    "date": "2026-12-15",
    "when": "5.00pm GMT, 15 Dec 2026",
-   "event": "Rule 2.7 deadline, extended once — International Resources Holdings must announce a firm offer or walk away",
-   "close": "On IRH's Rule 2.7 firm offer or a Rule 2.8 statement that it will not bid — 5pm GMT on 15 Dec at the latest, earlier if it walks.",
+   "event": "Put-up-or-shut-up deadline under the Irish Takeover Rules, extended once — IRH must announce a firm offer or walk away, on terms now agreed at 380p",
+   "close": "On IRH's firm offer announcement or a statement that it will not bid — 5pm on 15 Dec at the latest, earlier if it walks. The four pre-conditions have to be satisfied before a firm offer can be announced at all, and a firm offer would then start a scheme timetable.",
    "down": {
-    "v": 181.4,
-    "w": "The pre-approach level reported alongside Kenmare's 6 Oct 2026 confirmation, before the shares re-rated"
+    "v": 250,
+    "w": "Closing price on 20 Nov 2026, the level IRH's stated 52% premium was struck against"
    },
    "up": {
-    "v": 325.5,
-    "w": "The high of 6 Oct 2025, which has now rolled out of the 52-week window — a historical level, not a price on the table"
+    "v": 380,
+    "w": "The 23 Nov 2026 agreed terms for a possible all-cash offer from IRH — a price the board is minded to recommend, not one IRH is committed to pay"
    },
    "endpointBasis": "indicative",
-   "basisNote": "IRH has disclosed no price, so there is no offer to measure against. The upside level is a high from October 2025 that has since left the 52-week window altogether, which makes it the weakest reference on this page — set your own.",
+   "basisNote": "IRH has agreed the financial terms of a possible offer and the board is unanimously minded to recommend them, but this is a Rule 2.4 announcement rather than a firm offer and it is pre-conditional on four things, three of them in the gift of a government. The 380p is a price that has been named, not a price on the table, so the pair stays indicative however precise both numbers look.",
    "judgement": {
     "clarity": 10,
-    "evid": 5,
-    "spof": 8,
+    "evid": 8,
+    "spof": 7,
     "slip": 7
    },
-   "about": "Irish-incorporated, London- and Dublin-listed operator of the Moma titanium minerals mine in northern Mozambique — ilmenite, rutile and zircon dredged from coastal sands and shipped from its own transhipment vessel. One mine, one country, and a product priced off pigment demand. In an offer period since 6 Oct 2026.",
-   "implied": "The card's kill fact fired. On 17 Nov, the deadline day itself, the board asked for more time and the Irish Takeover Panel consented, moving IRH's decision to 5pm on 15 Dec. Six weeks of talks became ten and still no price has been disclosed. The stated reason was to facilitate ongoing discussions and to give IRH more time to progress its due diligence, which is a different thing from saying the number is agreed. Nothing here can be computed against an offer because there is no offer: what the price expresses is a view that a sovereign-backed buyer which has looked at this asset before comes back with a figure well above where the shares traded in September, when they were within 6% of a 52-week low.",
-   "setup": "Kenmare confirmed on 6 Oct 2026 that it had received a non-binding cash proposal from International Resources Holdings RSC of Abu Dhabi, a unit of International Holding Company, for its entire issued and to-be-issued share capital. The announcement was made under Rule 2.4 of the Irish Takeover Rules and contained no cash price per share, no board recommendation and no agreement between the parties. On 17 Nov 2026, the original deadline day, Kenmare announced that the board had requested and the Panel had consented to an extension of the deadline to 5.00pm GMT on 15 Dec 2026, to facilitate ongoing discussions and to give IRH additional time to progress its due diligence. That announcement again disclosed no price and no recommendation. A further extension would require both another board request and the Panel's consent.",
-   "bull": "Ten weeks of a target board's time, and an extension it asked for rather than merely allowed, is not what a board grants a bidder it expects to walk away. The extension was granted for due diligence to continue, which is work a buyer only pays for when it intends to buy. If a price arrives it is being struck against a share that spent most of the year near its lows rather than against a full one.",
-   "bear": "No price has been disclosed, so nobody outside the room knows whether the gap to a firm offer is ten per cent or nothing. A single-asset mine in Mozambique carries country and operational risk that diligence can discover rather than merely confirm, and the deadline has now been extended once with the Panel's consent and can be again. If IRH walks, the honest reference is the level the shares came from — about 181p.",
-   "kill": "A Rule 2.8 statement from IRH. Or a second extension past 15 Dec: ten weeks of talks with no price disclosed, and more time would say the number is the disagreement rather than the diligence.",
-   "angle": "This is the card where the screen's own rule bites hardest. There is no offer price, so there is nothing contractual to anchor to, and the upside slot can only be filled with a high from October 2025 — a level that has now aged out of the 52-week window entirely. The entry is marked indicative for exactly that reason, and the reader should set their own numbers before taking the breakeven seriously."
+   "about": "Irish-incorporated, London- and Dublin-listed operator of the Moma titanium minerals mine in northern Mozambique — ilmenite, rutile and zircon dredged from coastal sands and shipped from its own transhipment vessel. One mine, one country, and a product priced off pigment demand. In an offer period since 6 Oct 2026 and the subject of agreed terms for a possible 380p cash offer since 23 Nov.",
+   "implied": "Ten weeks of silence ended with a number. This card spent two refreshes saying nothing could be computed because there was no price, and on 23 Nov a price appeared: 380p, agreed between the parties, measured against a 250p close the same announcement names. What the gap to it is paying for is no longer the number but the four pre-conditions in front of it, three of which turn on a government rather than on either company — the Mozambique Implementation Agreement, the mining licence's change-of-control terms and an unquantified capital gains tax liability. The funding discussion is the tell on the other side: a company negotiating US$25m to reach completion, with an equity raise of at least US$50m as the alternative, cannot wait indefinitely for a buyer to make up its mind.",
+   "setup": "Kenmare confirmed on 6 Oct 2026 that it had received a non-binding cash proposal from International Resources Holdings RSC of Abu Dhabi, a unit of International Holding Company, under Rule 2.4 of the Irish Takeover Rules and with no price disclosed. The original 17 Nov deadline was extended with the Panel's consent to 5.00pm on 15 Dec 2026, at the board's request, to let discussions continue and give IRH more time for due diligence. On 23 Nov 2026 the two sides announced that they had agreed the financial terms of a possible all-cash acquisition at 380p a share — about £352.8m fully diluted, and a 52% premium to the 250p close on 20 Nov 2026 — and that the board is unanimously minded to recommend it. The announcement is pre-conditional: IRH has to accept the terms of the Implementation Agreement between Kenmare and the Government of Mozambique, satisfy the change-of-control requirements attaching to the mining licence, obtain confirmation of any Mozambican non-resident capital gains tax liability and be satisfied with its amount, and agree definitive transaction documents. Separately, IRH and Kenmare are discussing up to US$25m of interim funding to carry Kenmare's liquidity through to completion; without it Kenmare says it expects to launch an equity raise of at least US$50m early in 2027.",
+   "bull": "A price agreed with a sovereign-backed buyer, a board unanimously minded to recommend it, and a 52% premium struck against a share that spent most of the year near its lows. Ten weeks of a target board's time and an extension it asked for rather than merely allowed have produced terms rather than a withdrawal, and IRH has looked at this asset before.",
+   "bear": "This is still not a firm offer, and the pre-conditions are the hard part: a buyer has to take the Mozambique Implementation Agreement as it stands, clear the mining licence's change-of-control provisions and get comfortable with a tax liability nobody has quantified in public. Any of those can take longer than three weeks, and the deadline has already been extended once and can be again. If IRH walks, the reference is the 250p the shares came from — and a Kenmare left to fund itself has already told the market it would be raising at least US$50m early next year.",
+   "kill": "A second extension of the deadline past 15 Dec, or an announcement that one of the pre-conditions has not been satisfied. Terms agreed on 23 Nov that still cannot be firmed up three weeks later would say the Mozambican consents rather than the price are the obstacle.",
+   "angle": "The screen's distinction between contractual and indicative is doing visible work here. The card now carries two precise numbers, 380p and 250p, both taken from the same announcement, and it is still marked indicative — because a price agreed subject to four pre-conditions is not a price on the table. Precision and commitment are different properties, and only one of them makes a breakeven mean anything."
   },
   {
    "id": "opch",
@@ -500,6 +324,50 @@ window.__SCREEN__ = {
    "angle": "This card is on the page to be boring, and to be measured. Opportunity on this screen is mostly the gap between spot and the upside reference; a deal trading a point or two under terms has none, and seeing that scored on the same four bars as a biotech with sixty points of range is what makes the other scores legible."
   },
   {
+   "id": "aytu",
+   "ticker": "NASDAQ: AYTU",
+   "name": "Aytu BioPharma",
+   "type": "bid",
+   "market": "US",
+   "symbol": "AYTU",
+   "unit": "USD",
+   "snapshot": {
+    "price": null,
+    "high52": null,
+    "low52": null,
+    "adv": null,
+    "cap": null,
+    "asof": null
+   },
+   "date": "2026-12-16",
+   "when": "5.00pm New York, 16 Dec 2026",
+   "event": "Expiry of Rosemont Pharmaceuticals' $2.70 cash tender offer",
+   "close": "At the tender expiry at 5pm New York on 16 Dec, when the minimum tender condition is either met or not. A second-step merger at the same price follows; the outside date is 14 Feb 2027.",
+   "down": {
+    "v": 1.78,
+    "w": "Undisturbed close on 13 Nov 2026, back-solved from the stated 51.7% premium to the $2.70 offer"
+   },
+   "up": {
+    "v": 2.7,
+    "w": "Rosemont's cash tender offer price under the 16 Nov 2026 merger agreement"
+   },
+   "endpointBasis": "contractual",
+   "basisNote": "A signed tender offer price against the undisturbed close the announcement measured its own premium from — both observable outcomes of this deal",
+   "judgement": {
+    "clarity": 10,
+    "evid": 9,
+    "spof": 3,
+    "slip": 4
+   },
+   "about": "Nasdaq-listed US speciality pharmaceutical company, the target of a cash tender offer from Rosemont Pharmaceuticals, the UK oral-liquids manufacturer, which has described the deal as accelerating its US expansion. The transaction values Aytu at about $56m on a fully diluted basis, which makes this the smallest line on the screen by some distance.",
+   "implied": "A tender offer at an agreed price, with no financing condition, support agreements already signed and a unanimous board recommendation, three weeks from expiry. There is nothing here to form a view about on a drug or a market: the question is whether enough shares come in by 5pm on 16 December. What the gap to $2.70 is paying for is the minimum tender condition and the mechanical risk behind it — and on a deal this clean, the reason a gap exists at all is the size of the line rather than the odds of it closing.",
+   "setup": "Aytu and Rosemont signed a merger agreement on 16 Nov 2026 at $2.70 a share in cash — about $56m fully diluted, a 51.7% premium to the 13 Nov close and 41.1% to the 30-day volume-weighted average price — and supporting stockholders entered tender and support agreements at the same time. The offer commenced on 24 Nov and is scheduled to expire at 5.00pm New York time on 16 Dec 2026. It carries a minimum tender condition and no financing condition, and if conditions other than the minimum are unmet at expiry the purchaser must extend in consecutive increments of up to five business days. Tendered shares can be withdrawn before expiry and, if not accepted for payment, at any time after 24 Jan 2027, the sixtieth day after commencement. The Aytu board unanimously resolved to recommend that stockholders accept the offer and tender their shares. The outside date is 14 Feb 2027, and the second-step merger follows at the same price.",
+   "bull": "A signed price, no financing condition, tender and support agreements in hand before the offer even opened, and a board unanimously behind it. A tender is the fastest structure there is: no proxy statement, no meeting, and the answer arrives on a stated day rather than a stated quarter.",
+   "bear": "A $56m fully diluted deal is a micro-cap line, and the whole return on a clean tender is a few per cent — which means the spread is being paid for in liquidity rather than in risk, and getting out again if the count falls short is the expensive half. There is no second bidder behind this and no route to a better price. If it fails, the reference is a share that traded under two dollars a fortnight before the announcement.",
+   "kill": "An extension of the 16 Dec expiry announced without the minimum tender condition having been met. On a tender at an agreed price with no financing condition and support agreements signed, an extension is a counting problem rather than a price problem.",
+   "angle": "This is the Ultralife structure at a twentieth of the size, and the two are worth reading side by side: identical event type, identical endpoint quality, and the only material difference is the illiquidity bar the page computes from the live quote. Whether that difference is worth the few per cent on offer is the reader's judgement, not the screen's."
+  },
+  {
    "id": "cort",
    "ticker": "NASDAQ: CORT",
    "name": "Corcept Therapeutics",
@@ -542,6 +410,50 @@ window.__SCREEN__ = {
    "bear": "A complete response letter is evidence the agency had a real objection, and the resubmission answers it with reanalysis rather than new data — if the FDA's problem was with the trial rather than the presentation, the same answer comes back. The March approval was a different indication on a different trial and says nothing about this file. Management saying approval is not assured is not boilerplate when the application has already been refused once. And on a stock whose 52-week range runs from 28.66 to 126.38, the asymmetry is not where the headline event suggests: the failure reference is a price from before the re-rate, not a price this decision plausibly produces.",
    "kill": "Any FDA communication extending the review or calling an advisory committee on the resubmitted NDA. Either would say the December letter's objection is still live rather than answered.",
    "angle": "The interesting question is not whether relacorilant works but what a resubmission is worth. A file that answers a complete response letter with reanalysis of existing data is a different probability object from a first-cycle filing, and saying why — in either direction — is more useful than a view on cortisol."
+  },
+  {
+   "id": "mcg",
+   "ticker": "LSE: MCG",
+   "name": "Mobico Group",
+   "type": "bid",
+   "market": "UK",
+   "symbol": "MCG.L",
+   "unit": "GBp",
+   "snapshot": {
+    "price": null,
+    "high52": null,
+    "low52": null,
+    "adv": null,
+    "cap": null,
+    "asof": null
+   },
+   "date": "2026-12-17",
+   "when": "10.00am, 17 Dec 2026",
+   "event": "Court Meeting and General Meeting on Leita Mobility's 46p firm offer",
+   "close": "At the two meetings on 17 Dec, where the scheme carries its majorities or does not. Court sanction and the remaining clearances follow; completion is guided to the first half of 2027 and the scheme document gives a latest implementation date of 29 Jul 2027.",
+   "down": {
+    "v": 29.7,
+    "w": "Closing price on 20 Oct 2026, the last business day before the offer period began, as stated in the Rule 2.7 announcement"
+   },
+   "up": {
+    "v": 46,
+    "w": "Leita Mobility's recommended cash offer under Rule 2.7, announced 29 Oct 2026"
+   },
+   "endpointBasis": "contractual",
+   "basisNote": "A firm Rule 2.7 offer price against the undisturbed close stated in that same announcement",
+   "judgement": {
+    "clarity": 10,
+    "evid": 10,
+    "spof": 6,
+    "slip": 5
+   },
+   "about": "The former National Express: Birmingham-based operator of coaches and buses in the UK and Spain and of school buses in North America, renamed in 2023. A FTSE 250 constituent that has spent three years working through a US school-bus problem, a Spanish disposal and a suspended dividend, and that carries more than £1bn of net debt against an equity value of about £308m at the offer price. In an offer period since 21 Oct 2026 and the subject of a firm recommended offer since 30 Oct.",
+   "implied": "The 18 November put-up-or-shut-up date this card was built on never arrived, and neither did the paperwork risk that replaced it: the offer was firmed up more than a fortnight early and the scheme document went out on 25 Nov, a day inside the Code's 28-day window. What is left on the date is turnout. It is also paying for the shape of the thing: a buyer of £308m of equity is taking on an enterprise of about £2.3bn, so most of what changes hands is debt.",
+   "setup": "Mobico announced on 21 Oct 2026 a non-binding 46p cash proposal from Autobuses de León, whose CMC Group arm — the Cosmen family vehicle — was already Mobico's largest shareholder at about 26%, alongside Asterion Industrial Partners' Fund III. Terms were then agreed: a firm Rule 2.7 offer from Leita Mobility, dated 29 Oct 2026, at 46p cash, valuing the equity at about £308m and the enterprise at about £2.32bn — a 55.1% premium to the 29.7p close on 20 Oct, the last business day before the offer period began. That date fixes the Code's 28-day clock for posting the scheme document at 26 Nov 2026 unless the Panel agrees a later time; the announcement says the document and the notices of both meetings will be despatched inside that window, with the General Meeting held directly after the Court Meeting. The independent directors recommend the offer unanimously. Irrevocable commitments cover about 26.4% of the shares, but about 26.2% of that is held by parties that cannot vote at the Court Meeting, so the undertakings that count toward the scheme's majorities amount to roughly 0.2%. The structure is a court-sanctioned scheme, subject to customary regulatory approvals, though Leita retains the right to switch to a takeover offer with the necessary consents. The scheme document was published on 25 Nov 2026, a day inside that window, and convenes the Court Meeting for 10.00am and the General Meeting for 10.15am on 17 Dec 2026 at Freshfields, 100 Bishopsgate, with proxies due by the same times on 15 Dec. It records irrevocable undertakings over 1,191,255 shares — about 0.2% — as counting toward the scheme's majorities, and gives a latest implementation date of 29 Jul 2027. Completion is guided to the first half of 2027.",
+   "bull": "Firmed up more than a fortnight before the deadline by a bidder that already owns a quarter of the company and knows the assets better than anyone outside the boardroom, with an infrastructure fund alongside it and a unanimous recommendation from the independent directors. The kill fact on the earlier version of this card — a deadline extension granted with no agreed price — did not fire; the opposite happened.",
+   "bear": "A 26% holder buying the rest is not an auction: there is no second bidder and a controlling shareholder has little reason to raise. The votes that matter are also thinner than they look, because the concert party's quarter of the register is committed to the deal but cannot vote at the Court Meeting — so a scheme needing 75% by value of the shares voted depends on the rest of the register turning out, which is the problem that adjourned Gamma's first pair of meetings last month. Behind that sits a regulatory and court timetable on a group operating in the UK, Spain and North America with roughly £2bn of debt inside the enterprise value, and completion not guided until the first half of 2027. If a condition fails, the reference is the 29.7p close of a fortnight before the approach — about a third below the offer.",
+   "kill": "The 17 December meetings being adjourned for want of turnout, as Gamma's first pair were in October. The undertakings that can actually vote at the Court Meeting cover about 0.2% of the register, so the majorities depend entirely on the rest of it turning up.",
+   "angle": "This card changed category rather than price: an indicative proposal became a contractual pair the moment the Rule 2.7 announcement landed, and the breakeven on the page stopped being a guess. What is left is the part a contractual pair cannot tell you — whether enough of a register that has been sold down for three years still votes."
   },
   {
    "id": "hnsa",
@@ -720,6 +632,50 @@ window.__SCREEN__ = {
    "angle": "A company with two FDA dates five weeks apart is a different risk from a company with one, and that difference belongs in the single-point-of-failure score rather than in the prose. Both endpoints here are 52-week extremes, so the breakeven is marked indicative and the reader is asked for their own floor — which matters more than usual on a stock that has come from 154."
   },
   {
+   "id": "cogt",
+   "ticker": "NASDAQ: COGT",
+   "name": "Cogent Biosciences",
+   "type": "reg",
+   "market": "US",
+   "symbol": "COGT",
+   "unit": "USD",
+   "snapshot": {
+    "price": 32.08,
+    "high52": 43.73,
+    "low52": 11.6,
+    "adv": 2200000.0,
+    "cap": "$5.48bn",
+    "asof": "2026-09-18T16:30:00+01:00"
+   },
+   "date": "2026-12-30",
+   "when": "30 Dec 2026",
+   "event": "PDUFA for bezuclastinib in non-advanced systemic mastocytosis — the second of three decisions",
+   "close": "On the FDA decision, 30 Dec. The AdvSM decision on 29 Jun 2027 is a separate trade.",
+   "down": {
+    "v": 11.6,
+    "w": "52-week low, before the 152% twelve-month re-rate"
+   },
+   "up": {
+    "v": 43.73,
+    "w": "52-week high, set earlier in 2026 and before the GIST approval"
+   },
+   "judgement": {
+    "clarity": 10,
+    "evid": 5,
+    "spof": 6,
+    "slip": 4
+   },
+   "about": "Waltham, Massachusetts precision-oncology company developing bezuclastinib, a selective KIT inhibitor, across gastrointestinal stromal tumours and systemic mastocytosis. One approved product since 24 Nov 2026 and two decisions still to come.",
+   "implied": "One of the three is now a marketed product, which changes what the next date is worth rather than whether it matters. NonAdvSM is the broader commercial indication of the three and the one a GIST approval was always said to de-risk: the manufacturing, labelling and inspection questions that a first approval settles have been settled. Cash is guided as sufficient into late 2028, past both remaining action dates, so neither has to be financed on the result of the one before it. What the reader has to supply here is the upside, because the reference on this card is a high set before the GIST letter and the page cannot know whether the price has since gone through it.",
+   "setup": "The first of the three decisions resolved early and in the holder's favour. The FDA approved EKITNA (bezuclastinib) in combination with sunitinib on 24 Nov 2026, six days before the 30 Nov action date, for adults with advanced GIST previously treated with imatinib, and Cogent announced the approval and the launch together. The approval rests on the Phase 3 PEAK trial: median progression-free survival of 16.5 months against 9.2 months on sunitinib alone, a hazard ratio of 0.50 with a 95% confidence interval of 0.39 to 0.65 and p<0.0001. The file had been submitted under the FDA's Real-Time Oncology Review programme with Breakthrough Therapy designation, and no advisory committee was held. What is left inside the window is the Non-Advanced Systemic Mastocytosis decision on 30 Dec 2026, with Advanced Systemic Mastocytosis, accepted on 15 Sep, on 29 Jun 2027. The third-quarter report on 5 Nov 2026 described launch preparation and guided cash as sufficient into late 2028, past all three action dates.",
+   "bull": "Three shots, one of them already converted. An approved product and a launch under way answer the chemistry-and-manufacturing questions ahead of the larger indication a month later, and the company guides its cash as sufficient into late 2028 — through both remaining decisions, so neither is hostage to a financing.",
+   "bear": "A valuation that already assumed the first approval now has to carry the second, and GIST is the narrowest of the three indications. A miss on NonAdvSM would re-rate the June AdvSM decision at the same time, on a company whose whole value still rests on one molecule across three labels.",
+   "kill": "Any FDA communication extending the NonAdvSM review or requesting an advisory committee on it. The GIST file went through without either, so a change of tone on the second would be the first sign the sequence is not running as it has.",
+   "angle": "The contrast worth drawing is with the single-asset regulatory names on this page — Hansa, Mineralys, Dyne — where one decision is the whole company. A sequence of staggered dates across KIT-driven diseases is why this card's single-point-of-failure bar sits mid-scale while theirs are pinned at the top, and the first of those dates has now resolved without settling the other two either way.",
+   "endpointBasis": "indicative",
+   "basisNote": "Both endpoints are 52-week extremes: historical references, not outcomes of this decision. The high was set before the 24 Nov GIST approval and may no longer bound the range, and the low predates a 152% twelve-month re-rate — set both endpoints yourself before reading anything into the breakeven."
+  },
+  {
    "id": "imux",
    "ticker": "NASDAQ: IMUX",
    "name": "Immunic",
@@ -840,9 +796,9 @@ window.__SCREEN__ = {
    "note": "The FDA accepted the resubmitted NDA on 17 Jul 2026 with an action date of 18 Dec 2026, after a complete response letter on 10 Jun 2026 that turned on cGMP observations at a third-party manufacturer rather than on the data; the product is already authorised in the EU and UK as Oczyesa. Screened and left off on the endpoints rather than the event: the 52-week high reported by two data providers is SEK 710, but the shares have since closed above that figure, so the published extreme is stale and there is no upside reference that can be written down honestly from here."
   },
   {
-   "date": "2026-12-22",
+   "date": "2027-01-19",
    "title": "Steadfast Group — implementation of the A$6.00 scheme from Dragoneer, KKR and Amwins",
-   "note": "Off the screen on the formality test rather than on anything going wrong. The booklet is registered, Kroll's range brackets the price, the Scheme Meeting is fixed for 10.00am Sydney on 27 Nov with a second court hearing on 1 Dec and implementation targeted at 22 Dec, and a broker note in early November put the gross spread at about 1.1%. The screen keeps one near-formality as a control case and, now that Pacira has completed, that is Option Care Health. FIRB, the ACCC, the FCA, MAS and the Texas Department of Insurance are the remaining question, and A$6.00 is still less up to A$0.20 of permitted dividends."
+   "note": "Off the screen on the formality test rather than on anything going wrong, and now past its vote. Shareholders approved the scheme at the meeting on 27 Nov 2026 with 99.58% of the votes cast in favour. The court hearing has moved from 1 Dec to 22 Dec 2026 and implementation is projected for 19 Jan 2027 at A$5.80 a share — the A$6.00 headline less up to A$0.20 of permitted dividends. The screen keeps one near-formality as a control case and that is Option Care Health."
   },
   {
    "date": "2026-12-31",
@@ -902,7 +858,7 @@ window.__SCREEN__ = {
   {
    "date": "2027-02-01",
    "title": "Agios — mitapivat sNDA in sickle cell disease, PDUFA moved to 1 Feb 2027",
-   "note": "The card's kill fact fired. On 30 Oct, two days before the 1 Nov goal date, Agios said the FDA had classified its response to a REMS information request as a major amendment and added three months, making the new date 1 Feb 2027; the company says it is launch-ready and in labelling discussions. The shares fell sharply on the news. That date sits outside the ten-week window, so the name comes off the screen rather than resolving."
+   "note": "The card's kill fact fired. On 30 Oct, two days before the 1 Nov goal date, Agios said the FDA had classified its response to a REMS information request as a major amendment and added three months, making the new date 1 Feb 2027; the company says it is launch-ready and in labelling discussions, and the shares fell more than 15% on the news. That date is now inside the ten-week window, so the reason it is still here is a different one: no price source was reachable on the 29 Nov refresh, and both endpoints on a card like this would be 52-week extremes. It goes back on the screen when those can be verified."
   },
   {
    "date": "2027-03-03",
@@ -923,6 +879,46 @@ window.__SCREEN__ = {
    "date": "2027-06-30",
    "title": "SEGRO — Prologis's all-share offer",
    "note": "Shareholders approved the scheme at the meetings on 28 Sep 2026, with 98.12% of the scheme shares voted in favour at the Court Meeting, on terms of 0.0920 new Prologis shares for each SEGRO share and a partial cash alternative. Completion is guided to the first half of 2027 and is conditional on Prologis obtaining a secondary London listing. Off the screen for the same reason as AkzoNobel/Axalta: a dollar-quoted share ratio against a sterling line is not a level the build can resolve into one honest number."
+  },
+  {
+   "date": "2026-12-16",
+   "title": "Imperial Brands — Altria's Rule 2.6 deadline, with no price disclosed",
+   "note": "Altria confirmed on 26 Nov 2026, under Rule 2.4, that it is considering a possible all-cash offer, describing its consideration as at a very early stage and the terms of any offer as uncertain; it is separately in discussions with an unnamed third party about that party acquiring part of Imperial's business. Imperial's board said it had had no contact from Altria. Under Rule 2.6(a) Altria must by 5pm on 24 Dec 2026 either announce a firm intention to make an offer or announce that it does not intend to, and the Panel can extend that. Left off for the reason the screen's own rules require: no price has been disclosed, so no upside level can be named, and the reported size of the announcement-day move differs between outlets by several points, which is not an undisturbed price either."
+  },
+  {
+   "date": "2026-12-18",
+   "title": "Irish Residential Properties REIT — scheme meeting on Barings' offer, now dated",
+   "note": "The card resolved on 9 Nov when Barings' BidCo put up rather than shutting up. The timetable has since been published: the High Court ordered the scheme meeting on 23 Nov, the scheme document went out on 24 Nov, the scheme meeting is at 11.00am on 18 Dec 2026 with the EGM at 11.30am, the voting record time is 6.00pm on 11 Dec and proxies are due by 6.00pm on 14 Dec, with a sanction hearing expected late in January 2027. It stays here rather than going back on the screen on the formality test: the shares closed at €1.364 against a €1.3860 package on the day of the firm offer, and the screen keeps one near-formality as a control case."
+  },
+  {
+   "date": "2027-01-04",
+   "title": "Nuvation Bio — the 4 Jan 2027 PDUFA on aggregator calendars has already resolved",
+   "note": "Screened as a January candidate and dropped on checking. The FDA assigned 4 Jan 2027 as the target action date for the supplemental NDA adding updated duration-of-response data to the IBTROZI (taletrectinib) label in ROS1-positive non-small cell lung cancer, but it approved the supplement in September 2026 — Nuvation's own 10-Q records it — roughly four months early. Several calendars still carry the January date."
+  },
+  {
+   "date": "2027-01-31",
+   "title": "ADT — Thrive Holdings' $10.00 cash merger, special meeting not yet dated",
+   "note": "Agreed on 29 Oct 2026: $10.00 a share in cash from Abode Parent, a Thrive Holdings vehicle, valuing the equity at about $7.6bn and the enterprise at about $15.3bn, with closing guided to the first quarter of 2027 and the rival-bid window running to 29 Nov 2026. Left off because there is no dated event yet: the preliminary proxy leaves the date and time of the virtual special meeting blank. The premium is also quoted two ways — about 45.6% to an unaffected close on 27 Oct and about 35.0% to the $7.41 close on 28 Oct — and a card needs one undisturbed price, not two."
+  },
+  {
+   "date": "2027-02-01",
+   "title": "CCC Intelligent Solutions — GTCR and Elliott's $7.75 cash take-private, special meeting not yet dated",
+   "note": "A merger agreement dated 14 Oct 2026, amended on 20 Nov, under which Mozart Parent acquires CCC for $7.75 a share in cash — an enterprise value of about $6.1bn and a premium of about 44% to the unaffected 9 Jul 2026 close. Closing is guided to the first quarter of 2027, subject to the stockholder vote and Hart-Scott-Rodino, with an outside date of 14 Apr 2027 and a $149.5m target break fee against a $314.0m reverse fee. Left off for the same reason as ADT: the preliminary proxy carries a placeholder for the special meeting date."
+  },
+  {
+   "date": "2027-02-07",
+   "title": "Verastem — the 7 Feb 2027 date on aggregator calendars could not be verified",
+   "note": "Screened as a February candidate and dropped. Aggregator calendars list an FDA decision on an avutometinib and defactinib co-pack by 7 Feb 2027 under priority review, but nothing from the company or its filings could be found to support that date; what is verifiable is the earlier NDA for avutometinib with defactinib in recurrent KRAS-mutant low-grade serous ovarian cancer, accepted on 30 Dec 2024 with a 30 Jun 2025 action date. An unconfirmed date is not a dated catalyst."
+  },
+  {
+   "date": "2027-02-14",
+   "title": "Rapid Micro Biosystems — Merck KGaA's $0.75 cash tender",
+   "note": "A merger agreement signed on 16 Nov 2026 and a tender offer commenced on 24 Nov at $0.75 a share, about $39m in all, after the price was cut from $0.85 over the company's debt; Rapid Micro has said it expects to exhaust its cash by the end of January 2027 without new equity or debt financing. Left off on the instrument rather than the event: a sub-dollar line on a $39m deal is the kind of quoted spread the screen exists to avoid, and the expiry date could not be confirmed from here."
+  },
+  {
+   "date": "2027-03-31",
+   "title": "Meteoric Resources — Lynas's scheme, booklet due December 2026",
+   "note": "A scheme under which Lynas acquires Meteoric, with the scheme booklet expected to go out in December 2026, the scheme meeting expected in January 2027 and implementation expected by March 2027 subject to Brazilian regulatory approval. No dated event yet: an expected month for a meeting is not a meeting date."
   }
  ],
  "resolved": [
@@ -1039,6 +1035,18 @@ window.__SCREEN__ = {
    "name": "Capricor Therapeutics",
    "outcome": "A second complete response letter, issued on 20 Nov by CBER's Office of Therapeutic Products, two days before the 22 Nov action date. The objection was not the efficacy argument the card was built on: the FDA's Bioresearch Monitoring Program inspected the company in connection with the application and found serious data integrity violations in HOPE-3, including changes to the statistical analysis plan made after the study began and breaches of blinding, and wrote that the violations cannot be remediated post-hoc. No new action date was given. Capricor disputes the assessment, notes that HOPE-2 and HOPE-3 both met their primary endpoints, and is evaluating next steps.",
    "note": "The card's kill fact did not fire and the question the card framed was never reached. It asked whether a refined indication could carry a file an advisory committee had voted down on the broader one; the agency answered on how the trial was run instead. The securities class action the bear case named, alleging the analysis plan was changed without FDA agreement, is the allegation the letter effectively confirms. The shares fell between 70% and 80% in extended trading on 20 Nov depending on the outlet, from a price already far below the $40.37 high that was the upside reference and heading toward the $2.96 low that was the failure one."
+  },
+  {
+   "date": "2026-11-23",
+   "name": "BridgeBio Pharma",
+   "outcome": "The FDA granted traditional approval on 23 Nov, four days before the 27 Nov target action date, to Welgemda (BBP-418, ribitol) for adults and children weighing at least 30kg with limb-girdle muscular dystrophy type 2I/R9 — the first approved treatment for any form of limb-girdle muscular dystrophy. The approval rests on the 12-month interim analysis of the Phase 3 FORTIFY trial: a 0.27 m/s benefit over placebo on 100-metre timed test velocity and 4.89 percentage points on forced vital capacity per cent predicted. The agency issued a rare paediatric disease priority review voucher alongside it.",
+   "note": "The kill fact — a review extension or an advisory committee — never fired; the letter came early instead. What the card said throughout was that the asymmetry was modest by construction, because a $13bn company whose lead product is already launched and growing does not re-rate much on a small orphan label however the letter reads, and an approval does not change that arithmetic. The endpoints were 52-week extremes, a $48.78 low and a $93.415 high, and the basis note said in terms that neither was an outcome of this decision. Encaleret in ADH1 on 8 May 2027 is the next dated decision in the sequence."
+  },
+  {
+   "date": "2026-11-24",
+   "name": "PolyPid",
+   "outcome": "The FDA approved BACFENSSI (D-PLEX100) on 24 Nov, four days before the 28 Nov target action date, to reduce the occurrence of surgical site infections in adults and paediatric patients weighing at least 45kg undergoing colorectal surgery with an incision longer than 20cm. It is the first locally applied, extended-release antibiotic approved for the indication, and the approval rests on the pivotal Phase 3 SHIELD II trial and its 60% relative reduction in infections. Azurity holds the US and Canadian rights and guides a commercial launch to early 2027.",
+   "note": "The pre-approval inspection the chief executive would not discuss on the November call was not the obstacle the bear case made of it, and none of the three things the kill fact named — an extension, an inspection finding, an equity raise before the date — happened. The card said the event was attractive and the instrument was not, and the letter does not answer that question: the endpoints were a $3.06 low that predated both the SHIELD II data and the Azurity deal and a $5.73 high set on the NDA acceptance, and the card's own words were that neither is what an approved product with a paying partner is worth."
   }
  ]
 };

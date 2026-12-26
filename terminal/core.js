@@ -56,7 +56,8 @@
     [].concat(files).forEach(function (text, n) {
       var file = (names && names[n]) || "File " + (n + 1);
       var rows = csvRows(text), head = (rows.shift() || []).map(function (h) { return h.trim().toLowerCase(); });
-      var A = head.indexOf("action"), T = head.indexOf("time"), K = head.indexOf("ticker"), Q = head.indexOf("no. of shares"),
+      // Trading 212 has used both "Time" and "Time (UTC)".
+      var A = head.indexOf("action"), T = head.findIndex(function (h) { return /^time\b/.test(h); }), K = head.indexOf("ticker"), Q = head.indexOf("no. of shares"),
         P = head.indexOf("price / share"), C = head.indexOf("currency (price / share)"), I = head.indexOf("id");
       if (A < 0 || T < 0) {
         bad = bad || file + " is not a Trading 212 history CSV. " + (/^pk|^%pdf/i.test(text) ? "It is a spreadsheet or PDF file." : "Its first line reads: " + text.split(/\r?\n/)[0].slice(0, 80));

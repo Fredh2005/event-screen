@@ -24,4 +24,6 @@ assert.strictEqual(C.fromT212([cash, y1]).holdings.length, 1);
 assert(/No buys or sells/.test(C.fromT212([cash]).error));
 assert(/x.csv is not/.test(C.fromT212(["a,b\n1,2\n"], ["x.csv"]).error));
 assert.strictEqual(C.fromT212([y1.replace(/,/g, ";")]).holdings[0].qty, 10);
+const utc = "Action,Time (UTC),ISIN,Ticker,Name,Notes,ID,No. of shares,Price / share,Currency (Price / share),Exchange rate\nMarket buy,2025-03-01 10:00:00,GB00,BBY,Balfour Beatty,,e1,10,400,GBX,1\n";
+assert.deepStrictEqual(C.fromT212([utc]).holdings.map(x => [x.sym, x.qty, x.cost]), [["BBY.L", 10, 400]]);
 console.log("core ok");

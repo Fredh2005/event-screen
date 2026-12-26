@@ -14,6 +14,7 @@ import math
 import sys
 from datetime import date, datetime, timezone
 from pathlib import Path
+from statistics import mean, median
 
 HERE = Path(__file__).parent
 BENCH = "XBI"
@@ -63,6 +64,28 @@ def fetch(symbols):
         except KeyError:
             continue
         out[s] = [(ix.date(), float(v)) for ix, v in col.items() if not math.isnan(v) and v > 0]
+    for s in symbols:                       # a batch can drop a few; ask again singly
+        if out.get(s):
+            continue
+        try:
+            col = yf.Ticker(s).history(start="2022-09-01", auto_adjust=True)["Close"].dropna()
+            out[s] = [(ix.date(), float(v)) for ix, v in col.items() if v > 0]
+        except Exception as exc:  # noqa: BLE001
+            print(f"  study: no history for {s}: {type(exc).__name__}")
+    return out
+
+
+def headline(rows):
+    """Count, median, average and share above zero for each window and outcome."""
+    out = {}
+    for key in [f"x_r{n}" for n in RUNUPS] + ["x_react", "x_hold"]:
+        for tag in ("all", "a", "c"):
+            v = sorted(r[key] for r in rows if r[key] is not None and tag in ("all", r["o"]))
+            if v:
+                out[f"{key} {tag}"] = [len(v), round(median(v), 2), round(mean(v), 2),
+                                       round(100 * sum(x > 0 for x in v) / len(v))]
+    out["react_down_30"] = sum(1 for r in rows if (r["x_react"] or 0) <= -30)
+    out["react_up_30"] = sum(1 for r in rows if (r["x_react"] or 0) >= 30)
     return out
 
 
@@ -87,7 +110,7 @@ def main(out):
         print(f"  study failed: {type(exc).__name__}: {exc}", file=sys.stderr)
         rows, missing = [], events
     payload = {"built": datetime.now(timezone.utc).isoformat(timespec="minutes"),
-               "listed": len(events), "rows": rows,
+               "listed": len(events), "headline_n_median_mean_pctpos": headline(rows), "rows": rows,
                "missing": [f'{m["t"]} {m["d"]}' for m in missing]}
     Path(out).write_text("window.__STUDY__ = " + json.dumps(payload) + ";\n")
     print(f"  study: {len(rows)}/{len(events)} events priced; missing {payload['missing']}")

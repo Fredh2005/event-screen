@@ -16,4 +16,5 @@ assert row["r20"] == 20.0 and row["x_r20"] == 20.0, row
 assert row["react"] == -50.0, row
 assert study.measure({"d": "2030-01-01", "t": "X"}, list(zip(days, px)), bench) is None
 assert study.measure({"d": D.isoformat(), "t": "X"}, [], bench) is None
+assert study.headline([row])["x_react all"] == [1, -50.0, -50.0, 0]
 print("study ok")

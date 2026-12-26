@@ -92,3 +92,4 @@ grid-template-areas:"chart chart chart stats" "chart chart chart stats" "priced 
 .cross{display:none;position:absolute;top:0;bottom:0;width:1px;background:var(--dim);pointer-events:none}
 .tip{display:none;position:absolute;top:0;background:#101316;border:1px solid var(--amber);padding:2px 7px;white-space:nowrap;pointer-events:none}
 .home .big{font-size:18px;margin-top:2px}.home .xax .dim{display:none}
+.chartarea>.tradingview-widget-container{flex:1;min-height:0}

@@ -182,7 +182,7 @@
     wireRows();
   };
 
-  var span = 126, showTv = false, calc = { need: 10, exit: 18, years: 5 };
+  var span = 126, calc = { need: 10, exit: 18, years: 5 };
   // Price with axis labels, 50-day average, your cost and the dates at each end.
   function bigChart(q, cost, len) {
     len = len || span;
@@ -226,15 +226,15 @@
       area("priced", "WHAT'S PRICED IN", "your assumptions", "cp") + area("news", "HEADLINES", "CNBC", "ct") + area("notes", "YOUR VIEW", "saved as you type", "cn") + area("you", "YOU AND THIS NAME", "", "ca");
 
     var picks = db.holdings.map(function (h) { return h.sym; }).concat(db.watch).filter(function (x, i, a) { return a.indexOf(x) === i; }).slice(0, 12);
-    var own = q && !showTv;
+    var own = q && db.simpleChart;
     $("#cc").innerHTML = '<div class="pick">' + picks.map(function (x) { return '<button data-pick="' + esc(x) + '"' + (x === s ? ' class="on"' : "") + ">" + esc(label(x)) + "</button>"; }).join("") + '</div><div class="pick"><div class="big">' + (q ? num(q.p) + ' <span class="' + tone(chg(q)) + '">' + pc(chg(q)) + "</span>" : "") + "</div><span></span>" +
       (own ? [["1M", 22], ["3M", 66], ["6M", 126], ["1Y", 253]].map(function (d) { return '<button data-span="' + d[1] + '"' + (d[1] === span ? ' class="on"' : "") + ">" + d[0] + "</button>"; }).join("") : "") + (q ? '<button id="src">' + (own ? "TradingView chart" : "Simple chart") + "</button>" : "") + '</div><div class="chartarea"></div>';
     var box = $("#cc .chartarea");
     if (own) { box.innerHTML = bigChart(q, held && q ? C.costIn(held, q.c, F.quotes) : null); hover(box, q); }
-    else widget(box, "advanced-chart", { symbol: t, interval: "D", theme: "dark", autosize: true, allow_symbol_change: true, timezone: "Europe/London", style: "1" });
+    else widget(box, "advanced-chart", { symbol: t, interval: "D", theme: "dark", autosize: true, allow_symbol_change: true, timezone: "Europe/London", style: "1", range: "6M" });
     $$("[data-pick]").forEach(function (b) { b.onclick = function () { chartSym = b.dataset.pick; render(); }; });
     $$("[data-span]").forEach(function (b) { b.onclick = function () { span = +b.dataset.span; render(); }; });
-    if ($("#src")) $("#src").onclick = function () { showTv = !showTv; render(); };
+    if ($("#src")) $("#src").onclick = function () { db.simpleChart = !db.simpleChart; save(); render(); };
 
     if (q) {
       var rows = [["1 week", 5], ["1 month", 21], ["3 months", 63], ["6 months", 125], ["1 year", 250]].map(function (p) {

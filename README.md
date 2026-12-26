@@ -77,3 +77,14 @@ open site/index.html
 It reports; it does not advise. No targets, no probabilities, no buy/sell/hold.
 Prices are delayed Yahoo quotes. Marks, odds and edited endpoints are stored in the browser that made them and
 go nowhere else.
+
+## The Desk
+
+`desk/` is a second app at https://fredh2005.github.io/event-screen/desk/: today's
+catalysts and open risk, a research worksheet, a trade ticket that sizes from the
+failure price, a journal (imports a Trading 212 CSV), edge statistics, and a study
+of returns around FDA decision dates. Trades and notes stay in the browser; none
+of them are committed here.
+
+`desk/study.py` runs inside `build.py` and writes `site/desk/study.js` from the
+dates in `desk/events.json`. Tests: `cd desk && node test_core.js && python3 test_study.py`.

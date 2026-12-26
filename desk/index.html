@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Desk</title>
+<meta name="theme-color" content="#0F1114">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Desk">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+<nav aria-label="Desk sections">
+  <div class="brand">Desk</div>
+  <button data-view="today">Today</button>
+  <button data-view="research">Research</button>
+  <button data-view="ticket">Trade ticket</button>
+  <button data-view="journal">Journal</button>
+  <button data-view="edge">My edge</button>
+  <button data-view="study">FDA study</button>
+  <button data-view="rules">Rules &amp; data</button>
+  <div class="foot"><a href="../">Event screen →</a><a href="#" id="theme">Light / dark</a></div>
+</nav>
+<main id="main"></main>
+</div>
+<script src="../data.js"></script>
+<script src="study.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

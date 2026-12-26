@@ -32,6 +32,9 @@ refresh must be a one-file edit that cannot break the layout.
 Run locally with `pip install -r requirements.txt` then `python3 build.py`.
 Output goes to `site/`, which is gitignored.
 
+- `desk/` — the Desk app (journal, sizing, FDA study). A refresh does not touch
+  it, except to append decided dates to `desk/events.json`.
+
 ## The rules that matter
 
 These are not style preferences. Breaking them makes the tool actively harmful.

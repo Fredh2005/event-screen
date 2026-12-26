@@ -20,11 +20,14 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import prices
+from desk import study
 
 LONDON = ZoneInfo("Europe/London")
 OUT = Path("site")
 COPY = ["index.html", "manifest.webmanifest", "sw.js", "icon-192.png", "icon-512.png", "apple-touch-icon.png"]
 FX_PAIRS = ["GBPUSD=X", "AUDUSD=X"]
+DESK = ["index.html", "style.css", "core.js", "app.js", "sw.js", "manifest.webmanifest",
+        "icon-192.png", "icon-512.png", "apple-touch-icon.png"]
 PREFIX = "window.__SCREEN__ ="
 
 
@@ -69,6 +72,10 @@ def main():
         + PREFIX + " " + json.dumps(staged, ensure_ascii=False, default=str) + ";\n")
     for f in COPY:
         shutil.copy(f, OUT / f)
+    (OUT / "desk").mkdir(exist_ok=True)
+    for f in DESK:
+        shutil.copy(Path("desk") / f, OUT / "desk" / f)
+    study.main(OUT / "desk" / "study.js")
     print(f"  wrote site/data.js with {live}/{len(symbols)} live quotes; copied {len(COPY)} files")
 
 

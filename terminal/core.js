@@ -61,6 +61,26 @@
       return { sym: london ? x.t.replace(/\.$/, "") + ".L" : x.t, qty: +x.qty.toFixed(6), cost: +(x.spent / x.qty).toFixed(4), ccy: x.ccy, price: "", bucket: "satellite" };
     }) };
   }
-  var api = { gbpPer: gbpPer, value: value, fromT212: fromT212 };
+  // Measures from daily closes. Returns are price only, in the share's own currency.
+  function ret(s, n) { var k = Math.min(n, s.length - 1); return k >= 0.9 * n ? 100 * (s[s.length - 1] / s[s.length - 1 - k] - 1) : null; }
+  function stats(s) {
+    var i, d = [], peak = s[0], dd = 0;
+    for (i = 1; i < s.length; i++) d.push(s[i] / s[i - 1] - 1);
+    for (i = 0; i < s.length; i++) { peak = Math.max(peak, s[i]); dd = Math.min(dd, s[i] / peak - 1); }
+    var last = d.slice(-60), mean = last.reduce(function (a, b) { return a + b; }, 0) / (last.length || 1);
+    var sd = Math.sqrt(last.reduce(function (a, b) { return a + (b - mean) * (b - mean); }, 0) / (last.length - 1 || 1));
+    var abs = last.map(Math.abs).sort(function (a, b) { return a - b; }), m = abs.length >> 1;
+    var hi = Math.max.apply(null, s), lo = Math.min.apply(null, s), px = s[s.length - 1];
+    function avg(n) { return s.length >= n ? s.slice(-n).reduce(function (a, b) { return a + b; }, 0) / n : null; }
+    return { hi: hi, lo: lo, pos: hi > lo ? 100 * (px - lo) / (hi - lo) : null, ma50: avg(50), ma200: avg(200),
+      typical: abs.length ? 100 * (abs.length % 2 ? abs[m] : (abs[m - 1] + abs[m]) / 2) : null,
+      vol: last.length > 1 ? 100 * sd * Math.sqrt(252) : null, drawdown: 100 * dd };
+  }
+  // Yearly earnings growth needed to earn `need` % a year if the P/E is `exit` after `years`. Ignores dividends.
+  function implied(pe, need, exit, years) {
+    if (!(pe > 0 && exit > 0 && years > 0)) return null;
+    return 100 * (Math.pow(pe * Math.pow(1 + need / 100, years) / exit, 1 / years) - 1);
+  }
+  var api = { ret: ret, stats: stats, implied: implied, gbpPer: gbpPer, value: value, fromT212: fromT212 };
   if (typeof module !== "undefined") module.exports = api; else root.Core = api;
 })(this);

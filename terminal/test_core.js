@@ -7,4 +7,10 @@ const csv = "Action,Time,Ticker,No. of shares,Price / share,Currency (Price / sh
 const h = C.fromT212(csv).holdings;
 assert.deepStrictEqual(h.map(x => [x.sym, x.qty, x.cost]), [["BBY.L", 15, 500]]);
 assert(C.fromT212("a,b\n1,2\n").error);
+assert(Math.abs(C.implied(20, 10, 20, 5) - 10) < 1e-9);
+assert(Math.abs(C.implied(40, 0, 20, 1) - 100) < 1e-9);
+assert.strictEqual(C.implied(-3, 10, 20, 5), null);
+const st = C.stats([10, 20, 10, 15]);
+assert.strictEqual(st.hi, 20); assert.strictEqual(st.pos, 50); assert.strictEqual(st.drawdown, -50); assert.strictEqual(st.ma50, null);
+assert.strictEqual(C.ret([10, 11], 1), 10.000000000000009); assert.strictEqual(C.ret([10, 11], 22), null);
 console.log("core ok");

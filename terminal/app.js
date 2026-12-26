@@ -2,7 +2,7 @@
   "use strict";
   var C = window.Core, main = document.getElementById("main");
   var S = window.__SCREEN__ || { names: [] };
-  var F = { news: [], quotes: {}, built: null };
+  var F = { news: [], quotes: {}, built: null }, INFO = window.__INFO__ || {};
   var KEY = "terminal-v1", storageOk = true;
   var db = { holdings: [], watch: ["^GSPC", "^NDX", "^FTSE", "VWRP.L", "GBPUSD=X", "^TNX", "NVDA", "XBI"], alerts: [], notes: {} };
   try { var saved = localStorage.getItem(KEY); if (saved) db = Object.assign(db, JSON.parse(saved)); localStorage.setItem(KEY + "-probe", "1"); }
@@ -40,7 +40,6 @@
     var pts = a.map(function (v, i) { return (i / (a.length - 1) * 1000).toFixed(1) + "," + (390 - (v - lo) / r * 380).toFixed(1); }).join(" ");
     return '<div style="height:100%;display:flex;flex-direction:column;padding:6px 8px"><div class="dim">Daily closes, last ' + a.length + " sessions · high " + num(hi) + " · low " + num(lo) + '</div><svg viewBox="0 0 1000 400" preserveAspectRatio="none" style="flex:1;min-height:0;width:100%"><polyline fill="none" stroke="var(--amber)" stroke-width="1.5" vector-effect="non-scaling-stroke" points="' + pts + '"/></svg></div>';
   }
-  var useTv = {};
   function widget(el, kind, cfg) {
     if (!el) return;
     el.innerHTML = '<div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div>';
@@ -87,13 +86,13 @@
 
   // ------------------------------------------------------------- views
   var chartSym = "VWRP.L", newsFeed = "All", newsText = "";
-  var VIEWS = [["home", "Home"], ["port", "Portfolio"], ["chart", "Chart"], ["news", "News"], ["mkts", "Markets"], ["cal", "Calendar"], ["help", "Help"]];
+  var VIEWS = [["home", "Home"], ["port", "Portfolio"], ["chart", "Research"], ["news", "News"], ["mkts", "Markets"], ["cal", "Calendar"], ["help", "Help"]];
   var V = {};
 
   var TILES = ["^GSPC", "^NDX", "^FTSE", "^VIX", "^TNX", "GBPUSD=X", "BZ=F", "BTC-USD"];
   var SECTORS = { XLK: "Technology", SMH: "Semiconductors", XLC: "Comms", XLY: "Consumer disc.", XLF: "Financials", XLI: "Industrials", XLB: "Materials", XLE: "Energy", XLV: "Health care", XBI: "Biotech", XLP: "Staples", XLU: "Utilities", XLRE: "Real estate" };
   var ETFS = /^(VWRP|VWRL|VUSA|VUAG|CSPX|EQQQ|SWDA|ISF|VUKE|SGLN)\.L$|^(SPY|QQQ|IWM|XBI|SMH|SOXX|ARKK|BOTZ|URA|XL[A-Z]+)$/;
-  var homeSym = "^GSPC", homeDays = 130;
+  var homeSym = "^GSPC", homeDays = 126;
   function movers() {
     var list = Object.keys(F.quotes).filter(function (s) { return !/[\^=]|-USD$/.test(s) && !ETFS.test(s); })
       .sort(function (a, b) { return chg(F.quotes[b]) - chg(F.quotes[a]); });
@@ -127,7 +126,7 @@
       : '<div class="msg">Nothing here yet. Press 2 and add your holdings.</div>';
     var q = F.quotes[homeSym];
     $("#hg").innerHTML = '<div class="pick">' + picks.map(function (s) { return '<button data-pick="' + esc(s) + '"' + (s === homeSym ? ' class="on"' : "") + ">" + esc(label(s)) + "</button>"; }).join("") + '<span></span>' +
-      [["1M", 22], ["3M", 66], ["6M", 130]].map(function (d) { return '<button data-days="' + d[1] + '"' + (d[1] === homeDays ? ' class="on"' : "") + ">" + d[0] + "</button>"; }).join("") + "</div>" +
+      [["1M", 22], ["3M", 66], ["6M", 126], ["1Y", 253]].map(function (d) { return '<button data-days="' + d[1] + '"' + (d[1] === homeDays ? ' class="on"' : "") + ">" + d[0] + "</button>"; }).join("") + "</div>" +
       (q ? '<div class="big">' + num(q.p) + ' <span class="' + tone(chg(q)) + '">' + pc(chg(q)) + '</span></div><div class="plot">' + lineChart(q.s.slice(-homeDays)) + "</div>" : '<div class="msg">Waiting for prices.</div>');
     $("#hn").innerHTML = newsHtml(F.news.slice(0, 60));
     $("#hw").innerHTML = quoteTable(db.watch);
@@ -182,24 +181,81 @@
     wireRows();
   };
 
+  var span = 126, showTv = false, calc = { need: 10, exit: 18, years: 5 };
+  // Price with axis labels, 50-day average, your cost and the dates at each end.
+  function bigChart(q, cost) {
+    var all = q.s, n = Math.min(span, all.length), s = all.slice(-n), off = all.length - n;
+    var ma = s.map(function (_, i) { var e = off + i + 1; return e >= 50 ? all.slice(e - 50, e).reduce(function (a, b) { return a + b; }, 0) / 50 : null; });
+    var vals = s.concat(ma.filter(function (v) { return v != null; }));
+    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), r = hi - lo || 1;
+    function y(v) { return (390 - (v - lo) / r * 380).toFixed(1); }
+    function line(a, col, dash) { var p = a.map(function (v, i) { return v == null ? null : (i / (n - 1) * 1000).toFixed(1) + "," + y(v); }).filter(Boolean).join(" "); return '<polyline fill="none" stroke="' + col + '" stroke-width="1.5"' + (dash ? ' stroke-dasharray="5 4"' : "") + ' vector-effect="non-scaling-stroke" points="' + p + '"/>'; }
+    var grid = [0, 0.25, 0.5, 0.75, 1].map(function (k) { return '<line x1="0" x2="1000" y1="' + y(lo + r * k) + '" y2="' + y(lo + r * k) + '" stroke="#1c2127" vector-effect="non-scaling-stroke"/>'; }).join("");
+    var axis = [1, 0.75, 0.5, 0.25, 0].map(function (k) { return "<span>" + num(lo + r * k) + "</span>"; }).join("");
+    var held = cost > lo && cost < hi ? '<line x1="0" x2="1000" y1="' + y(cost) + '" y2="' + y(cost) + '" stroke="var(--blue)" stroke-dasharray="2 3" vector-effect="non-scaling-stroke"/>' : "";
+    var start = q.dt ? q.dt[{ 253: 0, 126: 1, 66: 2, 22: 3 }[span]] : "";
+    return '<div class="chartbox"><svg viewBox="0 0 1000 400" preserveAspectRatio="none">' + grid + line(s, "var(--amber)") + line(ma, "var(--dim)", true) + held + '</svg><div class="yax">' + axis + '</div></div><div class="xax"><span>' + esc(start) + '</span><span class="dim">solid: price · dashed: 50-day average' + (held ? " · blue: your cost" : "") + "</span><span>" + esc(q.dt ? q.dt[4] : "") + "</span></div>";
+  }
+  function money(v, ccy) { if (!v) return "—"; var sym = { USD: "$", GBP: "£", GBp: "£", EUR: "€" }[ccy] || (ccy ? ccy + " " : ""); return sym + (v >= 1e12 ? (v / 1e12).toFixed(2) + "tn" : v >= 1e9 ? (v / 1e9).toFixed(1) + "bn" : (v / 1e6).toFixed(0) + "m"); }
+  function fix(v, unit) { return v == null || isNaN(v) ? "—" : (+v).toFixed(1) + (unit || ""); }
+  function kv(k, v, cls) { return '<div class="kv"><span>' + k + '</span><b class="' + (cls || "") + '">' + v + "</b></div>"; }
+
   V.chart = function () {
-    var s = chartSym, q = F.quotes[s], t = tv(s);
-    main.innerHTML = panel(esc(label(s)) + " CHART", 9, 4, "cc", q ? '<button class="x" id="src">switch chart source</button>' : esc(t), true) + panel("SYMBOL", 3, 2, "cq", "") + panel("NOTES", 3, 2, "cn", "saved as you type") + panel("NEWS ON " + esc(label(s)), 5, 2, "ct", "TradingView", true) + panel("ALERTS", 4, 2, "ca", "while open") + panel("COMPANY", 3, 2, "co", "", true);
-    var own = q && (useTv[s] === undefined ? /\.L$/.test(s) : !useTv[s]);
-    if ($("#src")) $("#src").onclick = function () { useTv[s] = !!own; render(); };
-    if (own) $("#cc").innerHTML = lineChart(q.s);
-    else widget($("#cc"), "advanced-chart", { symbol: t, interval: "D", theme: "dark", autosize: true, allow_symbol_change: true, timezone: "Europe/London", style: "1", studies: ["STD;SMA"] });
-    widget($("#ct"), "timeline", { feedMode: "symbol", symbol: t, displayMode: "regular" });
-    widget($("#co"), "symbol-profile", { symbol: t });
+    var s = chartSym, q = F.quotes[s], t = tv(s), co = (INFO.companies || {})[s] || {};
     var held = db.holdings.filter(function (h) { return h.sym === s; })[0];
-    $("#cq").innerHTML = '<div class="stats"><div><span>Last (feed)</span><b>' + (q ? num(q.p) : "—") + '</b></div><div><span>Day</span><b class="' + tone(chg(q)) + '">' + pc(chg(q)) + "</b></div></div>" + (held ? "<div>You hold " + esc(held.qty) + " at " + num(+held.cost) + "</div>" : "") +
-      '<div class="form"><button id="w">' + (db.watch.indexOf(s) >= 0 ? "Remove from" : "Add to") + ' watchlist</button></div><a class="amb" target="_blank" rel="noopener" href="https://www.cnbc.com/quotes/' + encodeURIComponent(s.replace(/\.L$/, "-GB")) + '">CNBC quote page ↗</a>';
-    if (/[\^=]/.test(s)) $("#cq a").remove();
-    $("#cn").innerHTML = '<textarea id="note" placeholder="Thesis, what is priced in, what would change your mind"></textarea>';
+    var st = q ? C.stats(q.s) : null, bench = F.quotes[/\.L$/.test(s) ? "^FTSE" : "^GSPC"], benchName = /\.L$/.test(s) ? "FTSE 100" : "S&P 500";
+    function area(name, title, note, id, flush) { return '<section class="p" style="grid-area:' + name + '"><h2>' + title + "<span>" + (note || "") + '</span></h2><div class="b' + (flush ? " flush" : "") + '" id="' + id + '"></div></section>'; }
+    main.innerHTML = area("chart", esc(label(s)) + " " + esc(co.name || ""), co.sector ? esc(co.sector) : esc(t), "cc") + area("stats", "KEY NUMBERS", "from daily closes", "cq") +
+      area("priced", "WHAT'S PRICED IN", "your assumptions", "cp") + area("news", "HEADLINES", "CNBC", "ct") + area("notes", "YOUR VIEW", "saved as you type", "cn") + area("you", "YOU AND THIS NAME", "", "ca");
+
+    var picks = db.holdings.map(function (h) { return h.sym; }).concat(db.watch).filter(function (x, i, a) { return a.indexOf(x) === i; }).slice(0, 12);
+    var own = q && !showTv;
+    $("#cc").innerHTML = '<div class="pick">' + picks.map(function (x) { return '<button data-pick="' + esc(x) + '"' + (x === s ? ' class="on"' : "") + ">" + esc(label(x)) + "</button>"; }).join("") + '</div><div class="pick"><div class="big">' + (q ? num(q.p) + ' <span class="' + tone(chg(q)) + '">' + pc(chg(q)) + "</span>" : "") + "</div><span></span>" +
+      (own ? [["1M", 22], ["3M", 66], ["6M", 126], ["1Y", 253]].map(function (d) { return '<button data-span="' + d[1] + '"' + (d[1] === span ? ' class="on"' : "") + ">" + d[0] + "</button>"; }).join("") : "") + (q ? '<button id="src">' + (own ? "TradingView chart" : "Simple chart") + "</button>" : "") + '</div><div class="chartarea"></div>';
+    var box = $("#cc .chartarea");
+    if (own) box.innerHTML = bigChart(q, held ? +held.cost : null);
+    else widget(box, "advanced-chart", { symbol: t, interval: "D", theme: "dark", autosize: true, allow_symbol_change: true, timezone: "Europe/London", style: "1" });
+    $$("[data-pick]").forEach(function (b) { b.onclick = function () { chartSym = b.dataset.pick; render(); }; });
+    $$("[data-span]").forEach(function (b) { b.onclick = function () { span = +b.dataset.span; render(); }; });
+    if ($("#src")) $("#src").onclick = function () { showTv = !showTv; render(); };
+
+    if (q) {
+      var rows = [["1 week", 5], ["1 month", 21], ["3 months", 63], ["6 months", 125], ["1 year", 250]].map(function (p) {
+        var a = C.ret(q.s, p[1]), b = bench && s !== "^GSPC" && s !== "^FTSE" ? C.ret(bench.s, p[1]) : null;
+        return "<tr><td>" + p[0] + '</td><td class="' + tone(a) + '">' + pc(a) + '</td><td class="' + (b == null || a == null ? "" : tone(a - b)) + '">' + (b == null || a == null ? "—" : pc(a - b)) + "</td></tr>";
+      }).join("");
+      $("#cq").innerHTML = "<table><tr><th>Return</th><th>This</th><th>vs " + benchName + "</th></tr>" + rows + "</table>" +
+        '<div class="range"><i style="left:' + (st.pos || 0).toFixed(0) + '%"></i></div><div class="kv"><span>low ' + num(st.lo) + "</span><span>52-week closes</span><span>high " + num(st.hi) + "</span></div>" +
+        kv("Position in range", fix(st.pos, "%")) + kv("vs 50-day average", st.ma50 ? pc(100 * (q.p / st.ma50 - 1)) : "—", st.ma50 ? tone(q.p - st.ma50) : "") + kv("vs 200-day average", st.ma200 ? pc(100 * (q.p / st.ma200 - 1)) : "—", st.ma200 ? tone(q.p - st.ma200) : "") +
+        kv("Typical daily move", "±" + fix(st.typical, "%")) + kv("Today vs typical", st.typical ? fix(Math.abs(chg(q)) / st.typical, "×") : "—") + kv("Volatility, annualised", fix(st.vol, "%")) + kv("Worst fall in the year", fix(st.drawdown, "%"), "down") + (q.vr ? kv("Volume vs 20-day average", fix(q.vr, "×")) : "");
+    } else $("#cq").innerHTML = '<div class="msg">This ticker is not in the price feed, so there are no numbers for it. Use the TradingView chart.</div>';
+
+    var earn = co.earn && co.earn * 1000 > Date.now() ? new Date(co.earn * 1000).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "—";
+    var calcHtml = co.pe > 0 ? '<div class="form calc"><label>I need <input data-calc="need" type="number" value="' + calc.need + '">%/yr</label><label>exit P/E <input data-calc="exit" type="number" value="' + calc.exit + '"></label><label>in <input data-calc="years" type="number" value="' + calc.years + '"> yrs</label></div><div id="imp"></div>' : '<div class="dim">No positive earnings, so growth cannot be backed out of the P/E.</div>';
+    $("#cp").innerHTML = co.name ? calcHtml + kv("P/E, last year", fix(co.pe)) + kv("P/E, next year", fix(co.fpe)) + kv("Revenue growth", co.growth == null ? "—" : pc(100 * co.growth)) + kv("Operating margin", co.margin == null ? "—" : fix(100 * co.margin, "%")) + kv("EV / EBITDA", fix(co.evebitda)) + kv("Market value", money(co.cap, co.capccy)) + (co.short == null ? "" : kv("Sold short", fix(100 * co.short, "%"))) + kv("Next results", earn) + '<div class="dim">Yahoo figures. Check before relying on them.</div>'
+      : '<div class="msg">No company figures for this one. Funds, indices and currencies have none.</div>';
+    function imp() {
+      var el = $("#imp"); if (!el) return; var g = C.implied(co.pe, calc.need, calc.exit, calc.years);
+      el.innerHTML = g == null ? "" : "Earnings must grow <b class='amb'>" + g.toFixed(1) + "% a year</b> for that. Do you believe more, or less? <span class='dim'>Ignores dividends.</span>";
+    }
+    $$("[data-calc]").forEach(function (i) { i.oninput = function () { calc[i.dataset.calc] = +i.value; imp(); }; }); imp();
+
+    var word = WORDS[s] || (co.name ? co.name.split(/[ ,.]/)[0] : null);
+    var re = word && word.length > 2 ? new RegExp("\\b(" + word.replace(/[^\w| &-]/g, "") + ")\\b", "i") : null;
+    var hits = re ? F.news.filter(function (x) { return re.test(x.t); }) : [];
+    $("#ct").innerHTML = (hits.length ? newsHtml(hits.slice(0, 20)) : '<div class="msg">No current CNBC headline names it.</div>') + (/[\^=]/.test(s) ? "" : '<a class="amb" target="_blank" rel="noopener" href="https://www.cnbc.com/quotes/' + encodeURIComponent(s.replace(/\.L$/, "-GB")) + '">CNBC page for ' + esc(s) + " ↗</a>");
+
+    $("#cn").innerHTML = '<textarea id="note" placeholder="Why own it?&#10;What is the price assuming?&#10;Where do I disagree?&#10;What would prove me wrong?"></textarea>';
     $("#note").value = db.notes[s] || ""; $("#note").oninput = function () { db.notes[s] = this.value; save(); };
-    $("#w").onclick = function () { var i = db.watch.indexOf(s); if (i >= 0) db.watch.splice(i, 1); else db.watch.push(s); save(); render(); };
+
+    var v = valued(), row = v.rows.filter(function (r) { return r.h.sym === s; })[0];
+    var cat = (S.names || []).filter(function (x) { return x.symbol === s; })[0];
     var mine = db.alerts.filter(function (a) { return a.sym === s; });
-    $("#ca").innerHTML = q ? '<form class="form" id="al"><select name="dir" aria-label="Direction"><option value="above">Above</option><option value="below">Below</option></select><input name="px" type="number" step="any" min="0" placeholder="Price" required><button>Set alert</button></form>' + mine.map(function (a) { return "<div>" + a.dir + " " + num(a.px) + (a.hit ? ' <span class="amb">hit</span>' : "") + ' <button class="x" data-al="' + db.alerts.indexOf(a) + '">✕</button></div>'; }).join("") + '<div class="dim">Checked against the delayed feed, only while the terminal is open. Not a stop-loss.</div>' : '<div class="msg">This ticker is not in the price feed, so alerts cannot run on it.</div>';
+    $("#ca").innerHTML = (row ? kv("You hold", esc(held.qty) + " at " + num(+held.cost)) + kv("Value", gbp(row.val)) + kv("P&L", gbp(row.pl, true) + " " + pc(row.plPct), tone(row.pl)) + kv("Weight", fix(row.weight, "%")) + (st && row.val ? kv("Typical day, in pounds", "±" + gbp(row.val * st.typical / 100)) : "") : '<div class="dim">Not in your portfolio.</div>') +
+      (cat ? '<div class="amb">Catalyst ' + esc(cat.date) + "</div><div>" + esc(cat.event) + "</div>" : "") +
+      '<div class="form"><button id="w">' + (db.watch.indexOf(s) >= 0 ? "Remove from" : "Add to") + " watchlist</button></div>" +
+      (q ? '<form class="form" id="al"><select name="dir" aria-label="Direction"><option value="above">Above</option><option value="below">Below</option></select><input name="px" type="number" step="any" min="0" placeholder="Price" required><button>Set alert</button></form>' + mine.map(function (a) { return "<div>Alert " + a.dir + " " + num(a.px) + (a.hit ? ' <span class="amb">hit</span>' : "") + ' <button class="x" data-al="' + db.alerts.indexOf(a) + '">✕</button></div>'; }).join("") + '<div class="dim">Alerts run only while the terminal is open.</div>' : "");
+    $("#w").onclick = function () { var i = db.watch.indexOf(s); if (i >= 0) db.watch.splice(i, 1); else db.watch.push(s); save(); render(); };
     if ($("#al")) $("#al").onsubmit = function (e) { e.preventDefault(); db.alerts.push({ sym: s, dir: e.target.dir.value, px: +e.target.px.value, hit: false }); save(); if (window.Notification && Notification.permission === "default") Notification.requestPermission(); render(); checkAlerts(); };
     $$("[data-al]").forEach(function (b) { b.onclick = function () { db.alerts.splice(+b.dataset.al, 1); save(); render(); }; });
   };
@@ -257,7 +313,7 @@
 
   V.help = function () {
     main.innerHTML = panel("COMMANDS", 6, 6, "hl") + panel("PUT IT IN YOUR DOCK", 6, 6, "hd");
-    $("#hl").innerHTML = "<table>" + [["NVDA, BBY.L …", "Chart any ticker (London ends .L)"], ["ADD NVDA", "Add to watchlist"], ["HOME or 1", "Overview"], ["PORT or 2", "Portfolio"], ["CHART or 3", "Chart"], ["NEWS or 4", "Headlines"], ["NEWS OIL", "Search headlines"], ["MKTS or 5", "Heatmap and markets"], ["CAL or 6", "Economic calendar and your catalysts"], ["R", "Check for new data"], ["/", "Jump to the command line"]].map(function (r) { return '<tr><td class="amb">' + r[0] + '</td><td style="text-align:left">' + r[1] + "</td></tr>"; }).join("") + "</table>";
+    $("#hl").innerHTML = "<table>" + [["NVDA, BBY.L …", "Research any ticker (London ends .L)"], ["ADD NVDA", "Add to watchlist"], ["HOME or 1", "Overview"], ["PORT or 2", "Portfolio"], ["RESEARCH or 3", "Research: numbers, what is priced in, your view"], ["NEWS or 4", "Headlines"], ["NEWS OIL", "Search headlines"], ["MKTS or 5", "Heatmap and markets"], ["CAL or 6", "Economic calendar and your catalysts"], ["R", "Check for new data"], ["/", "Jump to the command line"]].map(function (r) { return '<tr><td class="amb">' + r[0] + '</td><td style="text-align:left">' + r[1] + "</td></tr>"; }).join("") + "</table>";
     $("#hd").innerHTML = "<p><b>Safari:</b> open this page, then File → Add to Dock.</p><p><b>Chrome:</b> the install icon in the address bar, or ⋮ → Cast, save and share → Install.</p><p>Add it first, then enter your portfolio inside the Dock app. The app and the browser may keep separate storage.</p><p class='dim'>CNBC headlines and feed prices are rebuilt by GitHub and can lag by 15 minutes to an hour or more. TradingView panels update on their own; some exchanges are delayed and some symbols are not available in free widgets. Check Trading 212 before you trade.</p>";
   };
 
@@ -310,7 +366,7 @@
   function command(raw) {
     var parts = raw.trim().toUpperCase().split(/\s+/), c = parts[0], rest = parts.slice(1).join(" ");
     if (!c) return;
-    var alias = { "1": "home", "2": "port", "3": "chart", "4": "news", "5": "mkts", "6": "cal", "7": "help", HOME: "home", PORT: "port", CHART: "chart", NEWS: "news", MKTS: "mkts", CAL: "cal", HELP: "help" };
+    var alias = { "1": "home", "2": "port", "3": "chart", "4": "news", "5": "mkts", "6": "cal", "7": "help", HOME: "home", PORT: "port", CHART: "chart", RESEARCH: "chart", NEWS: "news", MKTS: "mkts", CAL: "cal", HELP: "help" };
     if (c === "R") return load();
     if (c === "ADD" && rest) { if (db.watch.indexOf(rest) < 0) db.watch.push(rest); save(); return render(); }
     if (c === "CHART" && rest) return openChart(rest);
@@ -325,6 +381,6 @@
   });
   view = V[location.hash.slice(1)] ? location.hash.slice(1) : "home";
   render(); tick(); load();
-  setInterval(tick, 1000); setInterval(load, 120000);
+  setInterval(tick, 1000); setInterval(load, 300000);
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function () {});
 })();

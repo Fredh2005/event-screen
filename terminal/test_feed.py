@@ -10,4 +10,5 @@ assert r["p"] == 12.1 and r["pc"] == 11.0 and r["m"] == 21.0, r
 assert feed.row([1.0]) is None
 assert feed.currency("BBY.L") == "GBp" and feed.currency("VWRP.L") == "GBP" and feed.currency("AAPL") == "USD"
 assert len(feed.UNIVERSE) == len(set(feed.UNIVERSE))
+assert feed.company({"shortName": "X", "trailingPE": float("inf"), "marketCap": 5, "junk": 1}) == {"name": "X", "cap": 5}
 print("feed ok")

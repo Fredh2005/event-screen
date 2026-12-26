@@ -118,17 +118,27 @@
     }).join("");
     function area(name, title, note, id) { return '<section class="p" style="grid-area:' + name + '"><h2>' + title + "<span>" + (note || "") + '</span></h2><div class="b" id="' + id + '"></div></section>'; }
     var picks = ["^GSPC", "^NDX", "^FTSE", "VWRP.L"].concat(db.holdings.map(function (h) { return h.sym; }).filter(function (s) { return s !== "VWRP.L" && F.quotes[s]; }).slice(0, 3));
-    main.innerHTML = '<div class="tiles">' + tiles + "</div>" + area("port", "PORTFOLIO", db.holdings.length ? "today" : "", "hp") + area("chart", esc(label(homeSym)), "daily closes", "hg") +
+    // A new price feed updates the panels around the chart without reloading TradingView.
+    var key = [homeSym, picks.join(), !!db.homeSimple, homeDays, !!F.quotes[homeSym]].join("|");
+    if ($("#hg") && main.dataset.key === key) $(".tiles").innerHTML = tiles;
+    else {
+      main.dataset.key = key;
+      main.innerHTML = '<div class="tiles">' + tiles + "</div>" + area("port", "PORTFOLIO", db.holdings.length ? "today" : "", "hp") + area("chart", esc(label(homeSym)), db.homeSimple ? "daily closes" : "TradingView", "hg") +
       area("news", "CNBC", "your names in amber", "hn") + area("watch", "WATCHLIST", "click to chart", "hw") + area("move", "BIGGEST MOVERS", "last session, shares in your feed", "hv") +
       area("sect", "US SECTORS", "last session", "hs") + area("cat", "YOUR CATALYSTS", "", "hc");
+    }
     $("#hp").innerHTML = db.holdings.length ? '<div class="stats"><div><span>Value</span><b>' + gbp(v.total) + '</b></div><div><span>Today</span><b class="' + tone(v.day) + '">' + gbp(v.day, true) + '</b></div><div><span>Total P&L</span><b class="' + tone(v.pl) + '">' + gbp(v.pl, true) + "</b></div></div><table>" +
       v.rows.slice().sort(function (a, b) { return (b.val || 0) - (a.val || 0); }).map(function (r) { return '<tr data-go="' + esc(r.h.sym) + '"><td class="amb">' + esc(r.h.sym) + "</td><td>" + gbp(r.val) + '</td><td class="' + tone(r.day) + '">' + gbp(r.day, true) + '</td><td class="dim">' + (r.weight == null ? "—" : r.weight.toFixed(0) + "%") + "</td></tr>"; }).join("") + "</table>"
       : '<div class="msg">Nothing here yet. Press 2 and add your holdings.</div>';
-    var q = F.quotes[homeSym];
-    $("#hg").innerHTML = '<div class="pick">' + picks.map(function (s) { return '<button data-pick="' + esc(s) + '"' + (s === homeSym ? ' class="on"' : "") + ">" + esc(label(s)) + "</button>"; }).join("") + '<span></span>' +
-      [["1M", 22], ["3M", 66], ["6M", 126], ["1Y", 253]].map(function (d) { return '<button data-days="' + d[1] + '"' + (d[1] === homeDays ? ' class="on"' : "") + ">" + d[0] + "</button>"; }).join("") + "</div>" +
-      (q ? '<div class="big">' + num(q.p) + ' <span class="' + tone(chg(q)) + '">' + pc(chg(q)) + '</span></div><div class="plot chartarea">' + bigChart(q, null, homeDays) + "</div>" : '<div class="msg">Waiting for prices.</div>');
-    if (q) hover($("#hg"), q);
+    var q = F.quotes[homeSym], own = q && db.homeSimple;
+    if (!$("#hg").firstChild || own) {
+      $("#hg").innerHTML = '<div class="pick">' + picks.map(function (x) { return '<button data-pick="' + esc(x) + '"' + (x === homeSym ? ' class="on"' : "") + ">" + esc(label(x)) + "</button>"; }).join("") + "<span></span>" +
+        (own ? [["1M", 22], ["3M", 66], ["6M", 126], ["1Y", 253]].map(function (d) { return '<button data-days="' + d[1] + '"' + (d[1] === homeDays ? ' class="on"' : "") + ">" + d[0] + "</button>"; }).join("") : "") +
+        (q ? '<button id="hsrc">' + (own ? "TradingView" : "Simple") + "</button>" : "") + '</div><div class="plot chartarea">' + (own ? bigChart(q, null, homeDays) : "") + "</div>";
+      if (own) hover($("#hg"), q);
+      else widget($("#hg .plot"), "advanced-chart", { symbol: tv(homeSym), interval: "D", theme: "dark", autosize: true, allow_symbol_change: true, withdateranges: true, range: "6M", timezone: "Europe/London", style: "1" });
+      if ($("#hsrc")) $("#hsrc").onclick = function () { db.homeSimple = !db.homeSimple; save(); render(); };
+    }
     $("#hn").innerHTML = newsHtml(F.news.slice(0, 60));
     $("#hw").innerHTML = quoteTable(db.watch);
     $("#hv").innerHTML = movers();

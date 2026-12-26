@@ -90,17 +90,52 @@
   var VIEWS = [["home", "Home"], ["port", "Portfolio"], ["chart", "Chart"], ["news", "News"], ["mkts", "Markets"], ["cal", "Calendar"], ["help", "Help"]];
   var V = {};
 
+  var TILES = ["^GSPC", "^NDX", "^FTSE", "^VIX", "^TNX", "GBPUSD=X", "BZ=F", "BTC-USD"];
+  var SECTORS = { XLK: "Technology", SMH: "Semiconductors", XLC: "Comms", XLY: "Consumer disc.", XLF: "Financials", XLI: "Industrials", XLB: "Materials", XLE: "Energy", XLV: "Health care", XBI: "Biotech", XLP: "Staples", XLU: "Utilities", XLRE: "Real estate" };
+  var ETFS = /^(VWRP|VWRL|VUSA|VUAG|CSPX|EQQQ|SWDA|ISF|VUKE|SGLN)\.L$|^(SPY|QQQ|IWM|XBI|SMH|SOXX|ARKK|BOTZ|URA|XL[A-Z]+)$/;
+  var homeSym = "^GSPC", homeDays = 130;
+  function movers() {
+    var list = Object.keys(F.quotes).filter(function (s) { return !/[\^=]|-USD$/.test(s) && !ETFS.test(s); })
+      .sort(function (a, b) { return chg(F.quotes[b]) - chg(F.quotes[a]); });
+    function side(title, syms) {
+      return '<div><div class="dim">' + title + "</div><table>" + syms.map(function (s) { var q = F.quotes[s]; return '<tr data-go="' + esc(s) + '"><td class="amb">' + esc(s) + "</td><td>" + num(q.p) + '</td><td class="' + tone(chg(q)) + '">' + pc(chg(q)) + "</td></tr>"; }).join("") + "</table></div>";
+    }
+    return list.length ? '<div class="two">' + side("Up most", list.slice(0, 8)) + side("Down most", list.slice(-8).reverse()) + "</div>" : '<div class="msg">Waiting for prices.</div>';
+  }
+  function sectors() {
+    var list = Object.keys(SECTORS).filter(function (s) { return F.quotes[s]; }).sort(function (a, b) { return chg(F.quotes[b]) - chg(F.quotes[a]); });
+    var max = Math.max.apply(null, list.map(function (s) { return Math.abs(chg(F.quotes[s])); }).concat([0.01]));
+    return list.length ? list.map(function (s) {
+      var d = chg(F.quotes[s]);
+      return '<div class="sec" data-go="' + s + '"><span>' + SECTORS[s] + '</span><i><em class="' + (d < 0 ? "neg" : "pos") + '" style="width:' + (Math.abs(d) / max * 50).toFixed(1) + '%"></em></i><b class="' + tone(d) + '">' + pc(d) + "</b></div>";
+    }).join("") : '<div class="msg">Waiting for prices.</div>';
+  }
+
   V.home = function () {
     var v = valued();
-    main.innerHTML = panel("PORTFOLIO", 4, 3, "hp", db.holdings.length ? gbp(v.total) : "") + panel("CNBC", 5, 6, "hn", "your names in amber") + panel("WATCHLIST", 3, 4, "hw", "click to chart") +
-      panel("MARKETS", 4, 3, "hm") + panel("YOUR CATALYSTS", 3, 2, "hc");
+    var tiles = TILES.map(function (s) {
+      var q = F.quotes[s];
+      return '<div class="tile" data-go="' + esc(s) + '"><span>' + esc(label(s)) + "</span><b>" + (q ? num(q.p) : "—") + '</b><span class="' + tone(chg(q)) + '">' + pc(chg(q)) + "</span>" + spark(q && q.s.slice(-30)) + "</div>";
+    }).join("");
+    function area(name, title, note, id) { return '<section class="p" style="grid-area:' + name + '"><h2>' + title + "<span>" + (note || "") + '</span></h2><div class="b" id="' + id + '"></div></section>'; }
+    var picks = ["^GSPC", "^NDX", "^FTSE", "VWRP.L"].concat(db.holdings.map(function (h) { return h.sym; }).filter(function (s) { return s !== "VWRP.L" && F.quotes[s]; }).slice(0, 3));
+    main.innerHTML = '<div class="tiles">' + tiles + "</div>" + area("port", "PORTFOLIO", db.holdings.length ? "today" : "", "hp") + area("chart", esc(label(homeSym)), "daily closes", "hg") +
+      area("news", "CNBC", "your names in amber", "hn") + area("watch", "WATCHLIST", "click to chart", "hw") + area("move", "BIGGEST MOVERS", "last session, shares in your feed", "hv") +
+      area("sect", "US SECTORS", "last session", "hs") + area("cat", "YOUR CATALYSTS", "", "hc");
     $("#hp").innerHTML = db.holdings.length ? '<div class="stats"><div><span>Value</span><b>' + gbp(v.total) + '</b></div><div><span>Today</span><b class="' + tone(v.day) + '">' + gbp(v.day, true) + '</b></div><div><span>Total P&L</span><b class="' + tone(v.pl) + '">' + gbp(v.pl, true) + "</b></div></div><table>" +
-      v.rows.slice().sort(function (a, b) { return (b.val || 0) - (a.val || 0); }).map(function (r) { return '<tr data-go="' + esc(r.h.sym) + '"><td class="amb">' + esc(r.h.sym) + "</td><td>" + gbp(r.val) + '</td><td class="' + tone(r.day) + '">' + gbp(r.day, true) + "</td></tr>"; }).join("") + "</table>"
-      : '<div class="msg">Nothing here yet. Press 2, or type PORT, and add your holdings.</div>';
+      v.rows.slice().sort(function (a, b) { return (b.val || 0) - (a.val || 0); }).map(function (r) { return '<tr data-go="' + esc(r.h.sym) + '"><td class="amb">' + esc(r.h.sym) + "</td><td>" + gbp(r.val) + '</td><td class="' + tone(r.day) + '">' + gbp(r.day, true) + '</td><td class="dim">' + (r.weight == null ? "—" : r.weight.toFixed(0) + "%") + "</td></tr>"; }).join("") + "</table>"
+      : '<div class="msg">Nothing here yet. Press 2 and add your holdings.</div>';
+    var q = F.quotes[homeSym];
+    $("#hg").innerHTML = '<div class="pick">' + picks.map(function (s) { return '<button data-pick="' + esc(s) + '"' + (s === homeSym ? ' class="on"' : "") + ">" + esc(label(s)) + "</button>"; }).join("") + '<span></span>' +
+      [["1M", 22], ["3M", 66], ["6M", 130]].map(function (d) { return '<button data-days="' + d[1] + '"' + (d[1] === homeDays ? ' class="on"' : "") + ">" + d[0] + "</button>"; }).join("") + "</div>" +
+      (q ? '<div class="big">' + num(q.p) + ' <span class="' + tone(chg(q)) + '">' + pc(chg(q)) + '</span></div><div class="plot">' + lineChart(q.s.slice(-homeDays)) + "</div>" : '<div class="msg">Waiting for prices.</div>');
     $("#hn").innerHTML = newsHtml(F.news.slice(0, 60));
     $("#hw").innerHTML = quoteTable(db.watch);
-    $("#hm").innerHTML = quoteTable(["^GSPC", "^NDX", "^FTSE", "^GDAXI", "^VIX", "^TNX", "GBPUSD=X", "BZ=F", "GC=F", "BTC-USD"]);
+    $("#hv").innerHTML = movers();
+    $("#hs").innerHTML = sectors();
     $("#hc").innerHTML = catalysts(8);
+    $$("[data-pick]").forEach(function (b) { b.onclick = function () { homeSym = b.dataset.pick; render(); }; });
+    $$("[data-days]").forEach(function (b) { b.onclick = function () { homeDays = +b.dataset.days; render(); }; });
     wireRows();
   };
 
@@ -210,6 +245,7 @@
   function render() {
     document.getElementById("tabs").innerHTML = VIEWS.map(function (v, i) { return '<button data-v="' + v[0] + '"' + (v[0] === view ? ' aria-current="page"' : "") + "><b>" + (i + 1) + "</b>" + v[1] + "</button>"; }).join("");
     $$("[data-v]", document.getElementById("tabs")).forEach(function (b) { b.onclick = function () { go(b.dataset.v); }; });
+    main.className = view;
     V[view]();
     tape();
   }

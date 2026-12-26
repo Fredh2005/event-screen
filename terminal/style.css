@@ -42,3 +42,26 @@ textarea{width:100%;height:100%;resize:none;border:0;background:none}
 .msg{padding:10px;color:var(--dim)}
 .tradingview-widget-container,.tradingview-widget-container__widget{height:100%;width:100%}
 @media(max-width:900px){body{display:block}main{display:block}.p{margin-bottom:8px;height:440px}#clock{display:none}}
+
+/* Home */
+main.home{grid-template-columns:minmax(0,3fr) minmax(0,3fr) minmax(0,3fr) minmax(0,3.2fr);grid-template-rows:auto minmax(0,1.15fr) minmax(0,.85fr) minmax(0,1fr);
+grid-template-areas:"tiles tiles tiles tiles" "port chart chart news" "watch chart chart news" "watch move sect cat"}
+.tiles{grid-area:tiles;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.tile{background:var(--panel);border:1px solid var(--line);border-top:2px solid var(--amber);padding:5px 8px;cursor:pointer;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:6px;overflow:hidden;white-space:nowrap}
+.tile>span:first-child{grid-column:1/-1;color:var(--dim)}.tile b{grid-column:1/-1;font-size:18px}.tile:hover{border-color:var(--amber)}
+#hg{display:flex;flex-direction:column;overflow:hidden}
+.pick{display:flex;gap:4px;flex-wrap:wrap}.pick span{flex:1}.pick button{padding:1px 7px}.pick button.on{background:var(--amber);color:#000;border-color:var(--amber)}
+.big{font-size:24px;font-weight:700;margin-top:4px}.big span{font-size:14px}
+.plot{flex:1;min-height:90px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sec{display:grid;grid-template-columns:104px 1fr 56px;gap:8px;align-items:center;cursor:pointer;padding:1px 0}
+.sec i{height:9px;position:relative;background:linear-gradient(var(--line),var(--line)) center/1px 100% no-repeat}
+.sec em{position:absolute;top:0;height:100%}.sec .pos{left:50%;background:var(--up)}.sec .neg{right:50%;background:var(--down)}
+.sec b{text-align:right;font-weight:400}
+.home .stats{gap:14px}.home .stats b{font-size:17px}
+.home .news:first-child{grid-template-columns:1fr;gap:0;font-size:16px;line-height:1.35;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.home .news{grid-template-columns:46px 1fr}.home .news>span:nth-child(2){display:none}
+.home .news:first-child>span{font-size:11px}
+@media(max-width:1100px){main.home .two{grid-template-columns:1fr}}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,1fr);margin-bottom:8px}}
+@media(min-width:901px) and (max-width:1380px){#hv td:nth-child(2){display:none}#hw th:nth-child(5),#hw td:nth-child(5){display:none}}

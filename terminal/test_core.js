@@ -1,0 +1,10 @@
+const C = require("./core.js"), assert = require("assert");
+const q = { "GBPUSD=X": { p: 1.25, pc: 1.25 }, AAA: { p: 20, pc: 18, c: "USD" }, "B.L": { p: 500, pc: 500, c: "GBp" } };
+const v = C.value([{ sym: "AAA", qty: 10, cost: 10 }, { sym: "B.L", qty: 100, cost: 400 }, { sym: "ZZ", qty: 1, cost: 1, ccy: "USD", price: "" }], q);
+assert.strictEqual(v.total, 660); assert.strictEqual(v.pl, 180); assert(Math.abs(v.day - 16) < 1e-9);
+assert.strictEqual(v.unpriced, 1); assert(Math.abs(v.rows[0].weight - 160 / 660 * 100) < 1e-9);
+const csv = "Action,Time,Ticker,No. of shares,Price / share,Currency (Price / share)\nMarket buy,2026-01-01,BBY,10,400,GBX\nMarket buy,2026-01-02,BBY,10,600,GBX\nMarket sell,2026-02-01,BBY,5,700,GBX\nMarket buy,2026-01-01,CRH,2,100,USD\nMarket sell,2026-03-01,CRH,2,120,USD\n";
+const h = C.fromT212(csv).holdings;
+assert.deepStrictEqual(h.map(x => [x.sym, x.qty, x.cost]), [["BBY.L", 15, 500]]);
+assert(C.fromT212("a,b\n1,2\n").error);
+console.log("core ok");

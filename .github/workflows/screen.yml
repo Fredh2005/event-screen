@@ -1,7 +1,8 @@
 name: Build the event screen
 
 # Rebuilds the page on live prices three times each weekday - after the UK
-# open, after the London close and after the US close - and on every push to
+# open, after the London close and after the US close - the terminal feed every
+# 15 minutes, and on every push to
 # main, so an edit to screen.json is live within a couple of minutes. GitHub's
 # scheduler is best-effort and often late; for a price refresh that does not
 # matter, so there is no guard here, just enough slots that one dropped firing
@@ -11,6 +12,9 @@ on:
     - cron: "15 6 * * 1-5"    # 07:15 UK in BST / 06:15 in GMT
     - cron: "45 16 * * 1-5"   # 17:45 UK in BST / 16:45 in GMT - after the LSE close
     - cron: "15 21 * * 1-5"   # 22:15 UK in BST / 21:15 in GMT - after the US close
+    # The terminal's headlines and prices. GitHub often runs these late.
+    - cron: "4,19,34,49 6-21 * * 1-5"
+    - cron: "23 */3 * * 0,6"
   push:
     branches: [main]
   workflow_dispatch:
@@ -55,7 +59,7 @@ jobs:
             exit 1
           fi
           grep -q '"quotes"' site/data.js || { echo "::error::site/data.js carries no quotes"; exit 1; }
-          for f in index.html manifest.webmanifest sw.js icon-192.png apple-touch-icon.png; do
+          for f in index.html manifest.webmanifest sw.js icon-192.png apple-touch-icon.png terminal/index.html terminal/app.js terminal/feed.js; do
             [ -s "site/$f" ] || { echo "::error::site/$f missing or empty"; exit 1; }
           done
 

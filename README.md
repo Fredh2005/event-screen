@@ -88,3 +88,12 @@ of them are committed here.
 
 `desk/study.py` runs inside `build.py` and writes `site/desk/study.js` from the
 dates in `desk/events.json`. Tests: `cd desk && node test_core.js && python3 test_study.py`.
+
+## The Terminal
+
+`terminal/`, at https://fredh2005.github.io/event-screen/terminal/, is a laptop
+dashboard: portfolio, watchlist, CNBC headlines, charts, markets and calendars.
+`terminal/feed.py` runs inside `build.py` and writes CNBC RSS headlines and
+delayed Yahoo prices to `site/terminal/feed.js`. Charts and heatmaps are
+TradingView widgets. Holdings stay in the browser. Never add personal holdings
+to this public repo.

@@ -1,0 +1,131 @@
+"""Data for the terminal: CNBC's public RSS headlines and delayed Yahoo prices.
+
+Writes feed.js. Never raises out of main(): the screen must publish regardless.
+This repo is public, so the symbol list is a broad universe, never anyone's
+holdings. Holdings live only in the browser.
+"""
+
+import json
+import math
+import sys
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+
+HERE = Path(__file__).parent
+FEEDS = {"Top": 100003114, "World": 100727362, "Finance": 10000664, "Investing": 15839069,
+         "Earnings": 15839135, "Economy": 20910258, "Europe": 19794221, "Tech": 19854910,
+         "Health": 10000108}
+PER_FEED = 30
+
+UNIVERSE = """
+^GSPC ^NDX ^DJI ^RUT ^FTSE ^FTMC ^GDAXI ^STOXX50E ^N225 ^HSI ^VIX ^TNX ^TYX
+GBPUSD=X EURUSD=X GBPEUR=X GBPSEK=X GBPAUD=X GBPNOK=X GC=F SI=F BZ=F CL=F NG=F HG=F BTC-USD ETH-USD
+VWRP.L VWRL.L VUSA.L VUAG.L CSPX.L EQQQ.L SWDA.L ISF.L VUKE.L SGLN.L
+SPY QQQ IWM XBI SMH SOXX XLK XLF XLE XLV ARKK BOTZ URA
+AAPL MSFT NVDA AMZN GOOGL META TSLA AVGO AMD MU INTC TSM ASML ARM QCOM ORCL CRM ADBE NFLX PLTR
+NBIS BE VRT CEG SMCI DELL ANET MRVL COIN HOOD SOFI UBER SHOP
+JPM GS MS BAC C WFC BLK BX EVR LAZ HLI V MA AXP BRK-B
+UNH LLY JNJ PFE MRK ABBV AMGN GILD VRTX REGN
+CAT DE HON GE BA LMT RTX XOM CVX WMT COST HD MCD NKE KO PEP DIS
+CRH NOVT OUST SYM USAR ROK ISRG TER
+BBY.L SHEL.L BP.L HSBA.L BARC.L LLOY.L NWG.L STAN.L AZN.L GSK.L ULVR.L DGE.L BATS.L RIO.L
+GLEN.L AAL.L ANTO.L RR.L BA.L REL.L LSEG.L EXPN.L NG.L SSE.L VOD.L BT-A.L TSCO.L SBRY.L
+III.L MNG.L LGEN.L AV.L PRU.L IAG.L EZJ.L WTB.L NXT.L MKS.L BKG.L PSN.L
+""".split()
+
+
+def parse_feed(xml, label):
+    out = []
+    for item in ET.fromstring(xml).iter("item"):
+        title = (item.findtext("title") or "").strip()
+        link = (item.findtext("link") or "").strip()
+        if not title or not link.startswith("https://www.cnbc.com/"):
+            continue
+        try:
+            when = parsedate_to_datetime(item.findtext("pubDate")).astimezone(timezone.utc)
+        except (TypeError, ValueError):
+            continue
+        out.append({"t": title, "u": link, "d": when.isoformat(timespec="minutes"), "f": label})
+    return out[:PER_FEED]
+
+
+def news():
+    seen, out, errors = set(), [], []
+    for label, ident in FEEDS.items():
+        url = f"https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id={ident}"
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (personal RSS reader)"})
+            with urllib.request.urlopen(req, timeout=20) as res:
+                items = parse_feed(res.read(), label)
+            if not items:
+                errors.append(f"{label}: empty")
+        except Exception as exc:  # noqa: BLE001
+            items = []
+            errors.append(f"{label}: {type(exc).__name__}")
+        for it in items:
+            if it["u"] not in seen:
+                seen.add(it["u"])
+                out.append(it)
+    out.sort(key=lambda x: x["d"], reverse=True)
+    return out, errors
+
+
+def row(closes):
+    """Last, previous close, six months of closes, one-month % change."""
+    c = [round(float(v), 5) for v in closes if not math.isnan(v)]
+    if len(c) < 2:
+        return None
+    month = c[-22] if len(c) >= 22 else c[0]
+    return {"p": c[-1], "pc": c[-2], "s": c[-130:], "m": round(100 * (c[-1] / month - 1), 2)}
+
+
+def quotes(symbols):
+    import yfinance as yf
+
+    frame = yf.download(symbols, period="6mo", auto_adjust=False, progress=False,
+                        group_by="ticker", threads=True)
+    out = {}
+    for s in symbols:
+        try:
+            r = row(frame[s]["Close"].tolist())
+        except KeyError:
+            r = None
+        if r:
+            r["c"] = currency(s)
+            out[s] = r
+    return out
+
+
+def currency(symbol):
+    if symbol.startswith("^") or symbol.endswith("=X"):
+        return ""
+    # London lines quote in pence, except the ETFs listed in sterling.
+    if symbol.endswith(".L"):
+        return "GBP" if symbol in {"VWRP.L", "VUAG.L"} else "GBp"
+    for suffix, ccy in ((".ST", "SEK"), (".AX", "AUD"), (".OL", "NOK"), (".DE", "EUR"), (".PA", "EUR")):
+        if symbol.endswith(suffix):
+            return ccy
+    return "USD"
+
+
+def main(out, extra=()):
+    symbols = sorted(set(UNIVERSE) | set(extra))
+    items, errors = news()
+    try:
+        prices = quotes(symbols)
+    except Exception as exc:  # noqa: BLE001
+        print(f"  terminal quotes failed: {type(exc).__name__}: {exc}", file=sys.stderr)
+        prices = {}
+    payload = {"built": datetime.now(timezone.utc).isoformat(timespec="seconds"), "news": items,
+               "newsErrors": errors, "quotes": prices,
+               "missing": [s for s in symbols if s not in prices]}
+    Path(out).write_text("window.__FEED__ = " + json.dumps(payload) + ";\n")
+    print(f"  terminal: {len(items)} headlines ({errors or 'no feed errors'}), "
+          f"{len(prices)}/{len(symbols)} prices")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1] if len(sys.argv) > 1 else HERE / "feed.js")

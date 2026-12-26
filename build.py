@@ -14,6 +14,7 @@ the page and its assets next to it. It never touches the analysis itself.
 import json
 import re
 import shutil
+import urllib.request
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -21,11 +22,14 @@ from zoneinfo import ZoneInfo
 
 import prices
 from desk import study
+from terminal import feed
 
 LONDON = ZoneInfo("Europe/London")
 OUT = Path("site")
 COPY = ["index.html", "manifest.webmanifest", "sw.js", "icon-192.png", "icon-512.png", "apple-touch-icon.png"]
 FX_PAIRS = ["GBPUSD=X", "AUDUSD=X"]
+TERMINAL = ["index.html", "style.css", "core.js", "app.js", "sw.js", "manifest.webmanifest",
+            "icon-192.png", "icon-512.png", "apple-touch-icon.png"]
 DESK = ["index.html", "style.css", "core.js", "app.js", "sw.js", "manifest.webmanifest",
         "icon-192.png", "icon-512.png", "apple-touch-icon.png"]
 PREFIX = "window.__SCREEN__ ="
@@ -46,6 +50,26 @@ def formula_symbols(data):
             if level and isinstance(level.get("v"), dict) and "of" in level["v"]:
                 syms.add(level["v"]["of"])
     return sorted(syms)
+
+
+STUDY_URL = "https://fredh2005.github.io/event-screen/desk/study.js"
+
+
+def study_step(out):
+    """The FDA study moves daily at most; the terminal rebuilds far more often.
+    Reuse the published copy if it is under 20 hours old."""
+    try:
+        with urllib.request.urlopen(STUDY_URL, timeout=20) as res:
+            text = res.read().decode()
+        old = json.loads(text.split("=", 1)[1].strip().rstrip(";"))
+        age = datetime.now(LONDON) - datetime.fromisoformat(old["built"])
+        if old["rows"] and age.total_seconds() < 20 * 3600:
+            out.write_text(text)
+            print(f"  study: reused the copy built {old['built']}")
+            return
+    except Exception as exc:  # noqa: BLE001
+        print(f"  study: no reusable copy ({type(exc).__name__})")
+    study.main(out)
 
 
 def main():
@@ -75,7 +99,11 @@ def main():
     (OUT / "desk").mkdir(exist_ok=True)
     for f in DESK:
         shutil.copy(Path("desk") / f, OUT / "desk" / f)
-    study.main(OUT / "desk" / "study.js")
+    study_step(OUT / "desk" / "study.js")
+    (OUT / "terminal").mkdir(exist_ok=True)
+    for f in TERMINAL:
+        shutil.copy(Path("terminal") / f, OUT / "terminal" / f)
+    feed.main(OUT / "terminal" / "feed.js", extra=symbols + extra)
     print(f"  wrote site/data.js with {live}/{len(symbols)} live quotes; copied {len(COPY)} files")
 
 

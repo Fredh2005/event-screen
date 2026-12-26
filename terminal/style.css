@@ -86,3 +86,9 @@ grid-template-areas:"chart chart chart stats" "chart chart chart stats" "priced 
 @media(max-width:900px){.chartbox{min-height:260px}}
 .pick{align-items:center}.calc{margin:2px 0 4px}.calc input{width:48px;padding:2px 5px}#imp{margin-bottom:6px}
 #mb table{margin-bottom:8px}main.mkts{grid-auto-flow:row dense}
+
+.summary{display:flex;gap:4px 14px;flex-wrap:wrap;color:var(--dim);padding:3px 0 6px}.summary b{color:var(--ink)}.summary b.up{color:var(--up)}.summary b.down{color:var(--down)}
+.plotarea{position:relative;min-width:0;min-height:0}.plotarea svg{display:block}
+.cross{display:none;position:absolute;top:0;bottom:0;width:1px;background:var(--dim);pointer-events:none}
+.tip{display:none;position:absolute;top:0;background:#101316;border:1px solid var(--amber);padding:2px 7px;white-space:nowrap;pointer-events:none}
+.home .big{font-size:18px;margin-top:2px}.home .xax .dim{display:none}

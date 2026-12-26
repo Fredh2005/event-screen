@@ -97,6 +97,8 @@ def quotes(symbols):
         if r:
             # Dates at the start of the 1y, 6m, 3m and 1m views, then the last close.
             r["dt"] = [series.index[-min(n, len(series))].strftime("%Y-%m-%d") for n in (253, 126, 66, 22, 1)]
+            # Days before the last close, one per price, so the chart can name each date.
+            r["o"] = [int((series.index[-1] - d).days) for d in series.index[-len(r["s"]):]]
             vol = frame[s]["Volume"].dropna() if "Volume" in frame[s] else []
             if len(vol) > 20 and vol.iloc[-21:-1].mean() > 0:
                 r["vr"] = round(float(vol.iloc[-1] / vol.iloc[-21:-1].mean()), 2)

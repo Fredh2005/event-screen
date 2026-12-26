@@ -127,7 +127,8 @@
     var q = F.quotes[homeSym];
     $("#hg").innerHTML = '<div class="pick">' + picks.map(function (s) { return '<button data-pick="' + esc(s) + '"' + (s === homeSym ? ' class="on"' : "") + ">" + esc(label(s)) + "</button>"; }).join("") + '<span></span>' +
       [["1M", 22], ["3M", 66], ["6M", 126], ["1Y", 253]].map(function (d) { return '<button data-days="' + d[1] + '"' + (d[1] === homeDays ? ' class="on"' : "") + ">" + d[0] + "</button>"; }).join("") + "</div>" +
-      (q ? '<div class="big">' + num(q.p) + ' <span class="' + tone(chg(q)) + '">' + pc(chg(q)) + '</span></div><div class="plot">' + lineChart(q.s.slice(-homeDays)) + "</div>" : '<div class="msg">Waiting for prices.</div>');
+      (q ? '<div class="big">' + num(q.p) + ' <span class="' + tone(chg(q)) + '">' + pc(chg(q)) + '</span></div><div class="plot chartarea">' + bigChart(q, null, homeDays) + "</div>" : '<div class="msg">Waiting for prices.</div>');
+    if (q) hover($("#hg"), q);
     $("#hn").innerHTML = newsHtml(F.news.slice(0, 60));
     $("#hw").innerHTML = quoteTable(db.watch);
     $("#hv").innerHTML = movers();
@@ -183,8 +184,9 @@
 
   var span = 126, showTv = false, calc = { need: 10, exit: 18, years: 5 };
   // Price with axis labels, 50-day average, your cost and the dates at each end.
-  function bigChart(q, cost) {
-    var all = q.s, n = Math.min(span, all.length), s = all.slice(-n), off = all.length - n;
+  function bigChart(q, cost, len) {
+    len = len || span;
+    var all = q.s, n = Math.min(len, all.length), s = all.slice(-n), off = all.length - n;
     var ma = s.map(function (_, i) { var e = off + i + 1; return e >= 50 ? all.slice(e - 50, e).reduce(function (a, b) { return a + b; }, 0) / 50 : null; });
     var vals = s.concat(ma.filter(function (v) { return v != null; }));
     var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), r = hi - lo || 1;
@@ -193,8 +195,23 @@
     var grid = [0, 0.25, 0.5, 0.75, 1].map(function (k) { return '<line x1="0" x2="1000" y1="' + y(lo + r * k) + '" y2="' + y(lo + r * k) + '" stroke="#1c2127" vector-effect="non-scaling-stroke"/>'; }).join("");
     var axis = [1, 0.75, 0.5, 0.25, 0].map(function (k) { return "<span>" + num(lo + r * k) + "</span>"; }).join("");
     var held = cost > lo && cost < hi ? '<line x1="0" x2="1000" y1="' + y(cost) + '" y2="' + y(cost) + '" stroke="var(--blue)" stroke-dasharray="2 3" vector-effect="non-scaling-stroke"/>' : "";
-    var start = q.dt ? q.dt[{ 253: 0, 126: 1, 66: 2, 22: 3 }[span]] : "";
-    return '<div class="chartbox"><svg viewBox="0 0 1000 400" preserveAspectRatio="none">' + grid + line(s, "var(--amber)") + line(ma, "var(--dim)", true) + held + '</svg><div class="yax">' + axis + '</div></div><div class="xax"><span>' + esc(start) + '</span><span class="dim">solid: price · dashed: 50-day average' + (held ? " · blue: your cost" : "") + "</span><span>" + esc(q.dt ? q.dt[4] : "") + "</span></div>";
+    var start = q.dt ? q.dt[{ 253: 0, 126: 1, 66: 2, 22: 3 }[len]] : "";
+    var hiS = Math.max.apply(null, s), loS = Math.min.apply(null, s), change = 100 * (s[n - 1] / s[0] - 1);
+    var summary = '<div class="summary"><span>Start <b>' + num(s[0]) + "</b></span><span>Now <b>" + num(s[n - 1]) + '</b></span><span>Change <b class="' + tone(change) + '">' + pc(change) + "</b></span><span>High <b>" + num(hiS) + "</b></span><span>Low <b>" + num(loS) + '</b></span></div>';
+    return summary + '<div class="chartbox"><div class="plotarea" data-off="' + off + '"><svg viewBox="0 0 1000 400" preserveAspectRatio="none">' + grid + line(s, "var(--amber)") + line(ma, "var(--dim)", true) + held + '</svg><i class="cross"></i><span class="tip"></span></div><div class="yax">' + axis + '</div></div><div class="xax"><span>' + esc(start) + '</span><span class="dim">solid: price · dashed: 50-day average' + (held ? " · blue: your cost" : "") + "</span><span>" + esc(q.dt ? q.dt[4] : "") + "</span></div>";
+  }
+  function hover(root, q) {
+    var area = root.querySelector(".plotarea"); if (!area) return;
+    var cross = area.querySelector(".cross"), tip = area.querySelector(".tip"), off = +area.dataset.off, s = q.s.slice(off);
+    area.onmousemove = function (e) {
+      var box = area.getBoundingClientRect(), k = Math.max(0, Math.min(1, (e.clientX - box.left) / box.width)), i = Math.round(k * (s.length - 1)), x = i / (s.length - 1) * 100;
+      var day = "";
+      if (q.o && q.dt) { var d = new Date(q.dt[4] + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() - q.o[off + i]); day = d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }) + " · "; }
+      cross.style.display = tip.style.display = "block"; cross.style.left = x + "%";
+      tip.textContent = day + num(s[i]) + " · " + pc(100 * (s[i] / s[0] - 1)) + " from start";
+      tip.style.left = x > 50 ? "auto" : x + "%"; tip.style.right = x > 50 ? 100 - x + "%" : "auto";
+    };
+    area.onmouseleave = function () { cross.style.display = tip.style.display = "none"; };
   }
   function money(v, ccy) { if (!v) return "—"; var sym = { USD: "$", GBP: "£", GBp: "£", EUR: "€" }[ccy] || (ccy ? ccy + " " : ""); return sym + (v >= 1e12 ? (v / 1e12).toFixed(2) + "tn" : v >= 1e9 ? (v / 1e9).toFixed(1) + "bn" : (v / 1e6).toFixed(0) + "m"); }
   function fix(v, unit) { return v == null || isNaN(v) ? "—" : (+v).toFixed(1) + (unit || ""); }
@@ -213,7 +230,7 @@
     $("#cc").innerHTML = '<div class="pick">' + picks.map(function (x) { return '<button data-pick="' + esc(x) + '"' + (x === s ? ' class="on"' : "") + ">" + esc(label(x)) + "</button>"; }).join("") + '</div><div class="pick"><div class="big">' + (q ? num(q.p) + ' <span class="' + tone(chg(q)) + '">' + pc(chg(q)) + "</span>" : "") + "</div><span></span>" +
       (own ? [["1M", 22], ["3M", 66], ["6M", 126], ["1Y", 253]].map(function (d) { return '<button data-span="' + d[1] + '"' + (d[1] === span ? ' class="on"' : "") + ">" + d[0] + "</button>"; }).join("") : "") + (q ? '<button id="src">' + (own ? "TradingView chart" : "Simple chart") + "</button>" : "") + '</div><div class="chartarea"></div>';
     var box = $("#cc .chartarea");
-    if (own) box.innerHTML = bigChart(q, held && q ? C.costIn(held, q.c, F.quotes) : null);
+    if (own) { box.innerHTML = bigChart(q, held && q ? C.costIn(held, q.c, F.quotes) : null); hover(box, q); }
     else widget(box, "advanced-chart", { symbol: t, interval: "D", theme: "dark", autosize: true, allow_symbol_change: true, timezone: "Europe/London", style: "1" });
     $$("[data-pick]").forEach(function (b) { b.onclick = function () { chartSym = b.dataset.pick; render(); }; });
     $$("[data-span]").forEach(function (b) { b.onclick = function () { span = +b.dataset.span; render(); }; });

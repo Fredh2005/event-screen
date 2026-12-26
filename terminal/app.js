@@ -165,7 +165,7 @@
     $("#csv").onchange = function () {
       var files = Array.prototype.slice.call(this.files); if (!files.length) return;
       Promise.all(files.map(function (f) { return f.text(); })).then(function (texts) {
-        var r = C.fromT212(texts);
+        var r = C.fromT212(texts, files.map(function (f) { return f.name; }));
         if (r.error) { $("#msg").textContent = r.error; return; }
         if (db.holdings.length && !confirm("Replace your current holdings with the " + r.holdings.length + " in this file?")) return;
         var buckets = {}; db.holdings.forEach(function (h) { buckets[h.sym] = h.bucket; });

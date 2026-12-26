@@ -19,4 +19,9 @@ const y2 = "Action,Time,Ticker,No. of shares,Price / share,Currency (Price / sha
 const y1 = "Action,Time,Ticker,No. of shares,Price / share,Currency (Price / share),ID\nMarket buy,2026-01-01,BBY,10,400,GBX,a\n";
 assert.deepStrictEqual(C.fromT212([y2, y1]).holdings.map(x => [x.sym, x.qty, x.cost]), [["BBY.L", 5, 400]]);
 assert(C.fromT212([y1, "a,b\n1,2\n"]).error);
+const cash = "Action,Time,Total\nDeposit,2025-01-01,100\n";
+assert.strictEqual(C.fromT212([cash, y1]).holdings.length, 1);
+assert(/No buys or sells/.test(C.fromT212([cash]).error));
+assert(/x.csv is not/.test(C.fromT212(["a,b\n1,2\n"], ["x.csv"]).error));
+assert.strictEqual(C.fromT212([y1.replace(/,/g, ";")]).holdings[0].qty, 10);
 console.log("core ok");

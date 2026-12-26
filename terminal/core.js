@@ -36,11 +36,13 @@
   function csvRows(text) {
     var rows = [], row = [], cell = "", q = false, i, c;
     text = text.replace(/^\uFEFF/, "");
+    // A file re-saved by a spreadsheet may use semicolons or tabs.
+    var first = text.split(/\r?\n/)[0], sep = [",", ";", "\t"].sort(function (a, b) { return first.split(b).length - first.split(a).length; })[0];
     for (i = 0; i < text.length; i++) {
       c = text[i];
       if (q) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
       else if (c === '"') q = true;
-      else if (c === ",") { row.push(cell); cell = ""; }
+      else if (c === sep) { row.push(cell); cell = ""; }
       else if (c === "\n" || c === "\r") { if (c === "\r" && text[i + 1] === "\n") i++; row.push(cell); rows.push(row); row = []; cell = ""; }
       else cell += c;
     }
@@ -49,21 +51,31 @@
   }
   // What is still held after all buys and sells, at average cost. Trading 212 caps each export
   // at a year, so this takes several files; a trade that appears in two is counted once.
-  function fromT212(files) {
-    var seen = {}, trades = [], bad = false;
-    [].concat(files).forEach(function (text) {
-      var rows = csvRows(text); if (!rows.length) { bad = true; return; }
-      var head = rows.shift().map(function (h) { return h.trim().toLowerCase(); });
+  function fromT212(files, names) {
+    var seen = {}, trades = [], bad = null, skipped = 0;
+    [].concat(files).forEach(function (text, n) {
+      var file = (names && names[n]) || "File " + (n + 1);
+      var rows = csvRows(text), head = (rows.shift() || []).map(function (h) { return h.trim().toLowerCase(); });
       var A = head.indexOf("action"), T = head.indexOf("time"), K = head.indexOf("ticker"), Q = head.indexOf("no. of shares"),
         P = head.indexOf("price / share"), C = head.indexOf("currency (price / share)"), I = head.indexOf("id");
-      if ([A, T, K, Q, P, C].some(function (x) { return x < 0; })) { bad = true; return; }
+      if (A < 0 || T < 0) {
+        bad = bad || file + " is not a Trading 212 history CSV. " + (/^pk|^%pdf/i.test(text) ? "It is a spreadsheet or PDF file." : "Its first line reads: " + text.split(/\r?\n/)[0].slice(0, 80));
+        return;
+      }
+      // Trading 212 drops the share columns from a period that had no trades.
+      if ([K, Q, P, C].some(function (x) { return x < 0; })) {
+        if (rows.some(function (r) { return / (buy|sell)$/i.test(r[A]); })) bad = bad || file + " has trades but is missing the ticker, shares or price columns.";
+        else skipped++;
+        return;
+      }
       rows.forEach(function (r) {
         var id = I >= 0 && r[I] ? r[I] : [r[A], r[T], r[K], r[Q], r[P]].join("|");
         if (seen[id]) return; seen[id] = 1;
         trades.push({ act: r[A].toLowerCase(), time: r[T], t: r[K], q: parseFloat(r[Q]), p: parseFloat(r[P]), c: r[C] });
       });
     });
-    if (bad) return { error: "That is not a Trading 212 history export." };
+    if (bad) return { error: bad };
+    if (!trades.some(function (r) { return / (buy|sell)$/.test(r.act); })) return { error: "No buys or sells in " + (skipped > 1 ? "these files" : "that file") + ". In Trading 212, include orders and pick the years you traded." };
     var pos = {};
     trades.sort(function (a, b) { return a.time < b.time ? -1 : a.time > b.time ? 1 : 0; }).forEach(function (r) {
       var buy = / buy$/.test(r.act), sell = / sell$/.test(r.act), q = r.q, p = r.p;

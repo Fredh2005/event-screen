@@ -216,9 +216,32 @@
     widget($("#nw"), "timeline", { feedMode: "all_symbols", displayMode: "regular" });
   };
 
+  // TradingView index maps, labelled with a London fund that tracks each index.
+  var MAPS = [["SPX500", "S&P 500 · VUSA"], ["NASDAQ100", "Nasdaq 100 · EQQQ"], ["UK100", "FTSE 100 · ISF"], ["DJDJI", "Dow 30"], ["AllUSA", "All US"], ["funds", "Compare funds"]];
+  var FUNDS = ["VWRP.L", "SWDA.L", "VUSA.L", "CSPX.L", "EQQQ.L", "ISF.L", "VUKE.L", "SGLN.L", "SPY", "QQQ", "IWM", "SMH", "SOXX", "XBI", "ARKK", "BOTZ", "URA", "XLK", "XLF", "XLE", "XLV"];
+  var mapSrc = "SPX500", mapDays = 1;
+  // Sessions back for each period; the colour scales with the period so long ones are not all solid.
+  function move(q, n) { var k = Math.min(n, q.s.length - 1); return k >= 0.9 * n ? 100 * (q.p / q.s[q.s.length - 1 - k] - 1) : null; }
+  function fundMap() {
+    var full = { 1: 2, 5: 4, 22: 8, 125: 25 }[mapDays];
+    var list = FUNDS.concat(db.holdings.map(function (h) { return h.sym; }).filter(function (s) { return ETFS.test(s) && FUNDS.indexOf(s) < 0; })).filter(function (s) { return F.quotes[s]; })
+      .map(function (s) { return { s: s, d: mapDays === 1 ? chg(F.quotes[s]) : move(F.quotes[s], mapDays) }; })
+      .filter(function (x) { return x.d != null; }).sort(function (a, b) { return b.d - a.d; });
+    var held = db.holdings.map(function (h) { return h.sym; });
+    return list.length ? '<div class="heat">' + list.map(function (x) {
+      var k = (0.18 + 0.72 * Math.min(1, Math.abs(x.d) / full)).toFixed(2);
+      return '<div data-go="' + esc(x.s) + '"' + (held.indexOf(x.s) >= 0 ? ' class="held"' : "") + ' style="background:rgba(' + (x.d < 0 ? "200,45,45," : "20,150,85,") + k + ')"><b>' + esc(x.s) + "</b><span>" + pc(x.d) + "</span></div>";
+    }).join("") + "</div>" : '<div class="msg">Waiting for prices.</div>';
+  }
   V.mkts = function () {
-    main.innerHTML = panel("S&amp;P 500 HEATMAP", 8, 4, "mh", "TradingView", true) + panel("OVERVIEW", 4, 6, "mo", "TradingView", true) + panel("FEED PRICES", 8, 2, "mf", "delayed");
-    widget($("#mh"), "stock-heatmap", { dataSource: "SPX500", grouping: "sector", blockSize: "market_cap_basic", blockColor: "change", hasTopBar: true });
+    main.innerHTML = panel("HEATMAP", 8, 4, "mh", mapSrc === "funds" ? "one tile per fund, from the feed" : "TradingView", true) + panel("OVERVIEW", 4, 6, "mo", "TradingView", true) + panel("FEED PRICES", 8, 2, "mf", "delayed");
+    $("#mh").innerHTML = '<div class="mapbar pick">' + MAPS.map(function (m) { return '<button data-map="' + m[0] + '"' + (m[0] === mapSrc ? ' class="on"' : "") + ">" + esc(m[1]) + "</button>"; }).join("") + "<span></span>" +
+      (mapSrc === "funds" ? [["1D", 1], ["1W", 5], ["1M", 22], ["6M", 125]].map(function (d) { return '<button data-md="' + d[1] + '"' + (d[1] === mapDays ? ' class="on"' : "") + ">" + d[0] + "</button>"; }).join("") : "") + '</div><div class="mapbody"></div>';
+    var body = $("#mh .mapbody");
+    if (mapSrc === "funds") body.innerHTML = fundMap();
+    else widget(body, "stock-heatmap", { dataSource: mapSrc, grouping: "sector", blockSize: "market_cap_basic", blockColor: "change", hasTopBar: true });
+    $$("[data-map]").forEach(function (b) { b.onclick = function () { mapSrc = b.dataset.map; render(); }; });
+    $$("[data-md]").forEach(function (b) { b.onclick = function () { mapDays = +b.dataset.md; render(); }; });
     widget($("#mo"), "market-quotes", { symbolsGroups: [
       { name: "Indices", symbols: ["^GSPC", "^NDX", "^DJI", "^FTSE", "^GDAXI"].map(function (s) { return { name: tv(s), displayName: label(s) }; }) },
       { name: "FX", symbols: ["GBPUSD=X", "EURUSD=X", "GBPEUR=X"].map(function (s) { return { name: tv(s), displayName: label(s) }; }) },

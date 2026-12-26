@@ -65,3 +65,9 @@ grid-template-areas:"tiles tiles tiles tiles" "port chart chart news" "watch cha
 @media(max-width:1100px){main.home .two{grid-template-columns:1fr}}
 @media(max-width:900px){.tiles{grid-template-columns:repeat(2,1fr);margin-bottom:8px}}
 @media(min-width:901px) and (max-width:1380px){#hv td:nth-child(2){display:none}#hw th:nth-child(5),#hw td:nth-child(5){display:none}}
+
+/* Markets heatmap */
+#mh{display:flex;flex-direction:column}.mapbar{padding:5px 8px}.mapbody{flex:1;min-height:0;overflow:auto}
+.heat{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));grid-auto-rows:minmax(64px,1fr);gap:3px;height:100%;padding:0 8px 8px}
+.heat div{display:flex;flex-direction:column;justify-content:center;align-items:center;cursor:pointer;border:1px solid transparent}
+.heat div:hover{border-color:var(--amber)}.heat .held{border:2px solid var(--amber)}.heat b{font-size:15px}

@@ -85,3 +85,4 @@ grid-template-areas:"chart chart chart stats" "chart chart chart stats" "priced 
 .chart .news{grid-template-columns:46px 1fr}.chart .news>span:nth-child(2){display:none}
 @media(max-width:900px){.chartbox{min-height:260px}}
 .pick{align-items:center}.calc{margin:2px 0 4px}.calc input{width:48px;padding:2px 5px}#imp{margin-bottom:6px}
+#mb table{margin-bottom:8px}main.mkts{grid-auto-flow:row dense}

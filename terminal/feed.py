@@ -21,10 +21,10 @@ FEEDS = {"Top": 100003114, "World": 100727362, "Finance": 10000664, "Investing":
 PER_FEED = 30
 
 UNIVERSE = """
-^GSPC ^NDX ^DJI ^RUT ^FTSE ^FTMC ^GDAXI ^STOXX50E ^N225 ^HSI ^VIX ^TNX ^TYX
+^GSPC ^NDX ^DJI ^RUT ^FTSE ^FTMC ^GDAXI ^STOXX50E ^N225 ^HSI ^VIX ^IRX ^FVX ^TNX ^TYX
 GBPUSD=X EURUSD=X GBPEUR=X GBPSEK=X GBPAUD=X GBPNOK=X GC=F SI=F BZ=F CL=F NG=F HG=F BTC-USD ETH-USD
 VWRP.L VWRL.L VUSA.L VUAG.L CSPX.L EQQQ.L SWDA.L ISF.L VUKE.L SGLN.L
-SPY QQQ IWM XBI SMH SOXX XLK XLF XLE XLV XLI XLY XLP XLU XLB XLRE XLC ARKK BOTZ URA
+SPY QQQ IWM IGLT.L VGOV.L IGLS.L INXG.L SLXX.L VAGS.L SHY IEF TLT TIP LQD HYG XBI SMH SOXX XLK XLF XLE XLV XLI XLY XLP XLU XLB XLRE XLC ARKK BOTZ URA
 AAPL MSFT NVDA AMZN GOOGL META TSLA AVGO AMD MU INTC TSM ASML ARM QCOM ORCL CRM ADBE NFLX PLTR
 NBIS BE VRT CEG SMCI DELL ANET MRVL COIN HOOD SOFI UBER SHOP
 JPM GS MS BAC C WFC BLK BX EVR LAZ HLI V MA AXP BRK-B
@@ -121,7 +121,7 @@ FIELDS = {"name": "shortName", "sector": "sector", "cap": "marketCap", "capccy":
           "pe": "trailingPE", "fpe": "forwardPE", "evebitda": "enterpriseToEbitda",
           "growth": "revenueGrowth", "margin": "operatingMargins", "short": "shortPercentOfFloat",
           "earn": "earningsTimestampStart"}
-NOT_COMPANIES = set("SPY QQQ IWM XBI SMH SOXX XLK XLF XLE XLV XLI XLY XLP XLU XLB XLRE XLC ARKK BOTZ URA "
+NOT_COMPANIES = set("IGLT.L VGOV.L IGLS.L INXG.L SLXX.L VAGS.L SHY IEF TLT TIP LQD HYG SPY QQQ IWM XBI SMH SOXX XLK XLF XLE XLV XLI XLY XLP XLU XLB XLRE XLC ARKK BOTZ URA "
                     "VWRP.L VWRL.L VUSA.L VUAG.L CSPX.L EQQQ.L SWDA.L ISF.L VUKE.L SGLN.L BTC-USD ETH-USD".split())
 
 
@@ -179,11 +179,27 @@ def info_step(out, symbols):
     print(f"  terminal info: {len(found)} companies")
 
 
+def london_currencies(symbols):
+    import yfinance as yf
+    from concurrent.futures import ThreadPoolExecutor
+
+    def one(s):
+        try:
+            return s, yf.Ticker(s).fast_info["currency"]
+        except Exception:  # noqa: BLE001
+            return s, None
+
+    with ThreadPoolExecutor(8) as pool:
+        return {s: c for s, c in pool.map(one, [s for s in symbols if s.endswith(".L")]) if c}
+
+
 def main(out, extra=()):
     symbols = sorted(set(UNIVERSE) | set(extra))
     items, errors = news()
     try:
         prices = quotes(symbols)
+        for s, ccy in london_currencies(list(prices)).items():
+            prices[s]["c"] = ccy
     except Exception as exc:  # noqa: BLE001
         print(f"  terminal quotes failed: {type(exc).__name__}: {exc}", file=sys.stderr)
         prices = {}

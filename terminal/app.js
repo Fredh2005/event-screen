@@ -9,7 +9,7 @@
   catch (e) { storageOk = false; }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { storageOk = false; } }
 
-  var NAMES = { "^GSPC": "S&P 500", "^NDX": "Nasdaq 100", "^DJI": "Dow", "^RUT": "Russell 2000", "^FTSE": "FTSE 100", "^FTMC": "FTSE 250", "^GDAXI": "DAX", "^STOXX50E": "Stoxx 50", "^N225": "Nikkei", "^HSI": "Hang Seng", "^VIX": "VIX", "^TNX": "US 10y %", "^TYX": "US 30y %", "GBPUSD=X": "GBP/USD", "EURUSD=X": "EUR/USD", "GBPEUR=X": "GBP/EUR", "GC=F": "Gold", "SI=F": "Silver", "BZ=F": "Brent", "CL=F": "WTI", "NG=F": "Nat gas", "HG=F": "Copper", "BTC-USD": "Bitcoin", "ETH-USD": "Ether" };
+  var NAMES = { "^GSPC": "S&P 500", "^NDX": "Nasdaq 100", "^DJI": "Dow", "^RUT": "Russell 2000", "^FTSE": "FTSE 100", "^FTMC": "FTSE 250", "^GDAXI": "DAX", "^STOXX50E": "Stoxx 50", "^N225": "Nikkei", "^HSI": "Hang Seng", "^VIX": "VIX", "^IRX": "US 3m %", "^FVX": "US 5y %", "^TNX": "US 10y %", "^TYX": "US 30y %", "GBPUSD=X": "GBP/USD", "EURUSD=X": "EUR/USD", "GBPEUR=X": "GBP/EUR", "GC=F": "Gold", "SI=F": "Silver", "BZ=F": "Brent", "CL=F": "WTI", "NG=F": "Nat gas", "HG=F": "Copper", "BTC-USD": "Bitcoin", "ETH-USD": "Ether" };
   // Words that mark a headline as being about a symbol.
   var WORDS = { NVDA: "Nvidia", AAPL: "Apple", MSFT: "Microsoft", AMZN: "Amazon", GOOGL: "Google|Alphabet", META: "Meta", TSLA: "Tesla", AVGO: "Broadcom", MU: "Micron", AMD: "AMD", TSM: "TSMC", "CRH": "CRH", "BBY.L": "Balfour", NBIS: "Nebius", BE: "Bloom Energy", SYM: "Symbotic", OUST: "Ouster", NOVT: "Novanta", USAR: "USA Rare Earth", CAT: "Caterpillar", JPM: "JPMorgan", V: "Visa", UNH: "UnitedHealth", "SHEL.L": "Shell", "BP.L": "BP", "AZN.L": "AstraZeneca" };
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -27,7 +27,7 @@
     return '<svg class="spark" viewBox="0 0 70 18"><polyline fill="none" stroke="var(--' + (a[a.length - 1] >= a[0] ? "up" : "down") + ')" points="' + a.map(function (v, i) { return (i / (a.length - 1) * 70).toFixed(1) + "," + (16 - (v - lo) / r * 14).toFixed(1); }).join(" ") + '"/></svg>';
   }
   function tv(sym) {
-    var map = { "^GSPC": "FOREXCOM:SPXUSD", "^NDX": "FOREXCOM:NSXUSD", "^DJI": "FOREXCOM:DJI", "^FTSE": "FOREXCOM:UKXGBP", "^GDAXI": "FOREXCOM:GRXEUR", "^VIX": "CAPITALCOM:VIX", "^TNX": "FRED:DGS10", "GBPUSD=X": "FX:GBPUSD", "EURUSD=X": "FX:EURUSD", "GBPEUR=X": "FX_IDC:GBPEUR", "GC=F": "TVC:GOLD", "BZ=F": "TVC:UKOIL", "CL=F": "TVC:USOIL", "BTC-USD": "BITSTAMP:BTCUSD", "ETH-USD": "BITSTAMP:ETHUSD" };
+    var map = { "^GSPC": "FOREXCOM:SPXUSD", "^NDX": "FOREXCOM:NSXUSD", "^DJI": "FOREXCOM:DJI", "^FTSE": "FOREXCOM:UKXGBP", "^GDAXI": "FOREXCOM:GRXEUR", "^VIX": "CAPITALCOM:VIX", "^IRX": "FRED:DGS3MO", "^FVX": "FRED:DGS5", "^TYX": "FRED:DGS30", "^TNX": "FRED:DGS10", "GBPUSD=X": "FX:GBPUSD", "EURUSD=X": "FX:EURUSD", "GBPEUR=X": "FX_IDC:GBPEUR", "GC=F": "TVC:GOLD", "BZ=F": "TVC:UKOIL", "CL=F": "TVC:USOIL", "BTC-USD": "BITSTAMP:BTCUSD", "ETH-USD": "BITSTAMP:ETHUSD" };
     if (map[sym]) return map[sym];
     if (/\.L$/.test(sym)) return "LSE:" + sym.slice(0, -2).replace("-", ".");
     if (/\.ST$/.test(sym)) return "OMXSTO:" + sym.slice(0, -3).replace("-", "_");
@@ -91,7 +91,7 @@
 
   var TILES = ["^GSPC", "^NDX", "^FTSE", "^VIX", "^TNX", "GBPUSD=X", "BZ=F", "BTC-USD"];
   var SECTORS = { XLK: "Technology", SMH: "Semiconductors", XLC: "Comms", XLY: "Consumer disc.", XLF: "Financials", XLI: "Industrials", XLB: "Materials", XLE: "Energy", XLV: "Health care", XBI: "Biotech", XLP: "Staples", XLU: "Utilities", XLRE: "Real estate" };
-  var ETFS = /^(VWRP|VWRL|VUSA|VUAG|CSPX|EQQQ|SWDA|ISF|VUKE|SGLN)\.L$|^(SPY|QQQ|IWM|XBI|SMH|SOXX|ARKK|BOTZ|URA|XL[A-Z]+)$/;
+  var ETFS = /^(IGLT|VGOV|IGLS|INXG|SLXX|VAGS)\.L$|^(SHY|IEF|TLT|TIP|LQD|HYG)$|^(VWRP|VWRL|VUSA|VUAG|CSPX|EQQQ|SWDA|ISF|VUKE|SGLN)\.L$|^(SPY|QQQ|IWM|XBI|SMH|SOXX|ARKK|BOTZ|URA|XL[A-Z]+)$/;
   var homeSym = "^GSPC", homeDays = 126;
   function movers() {
     var list = Object.keys(F.quotes).filter(function (s) { return !/[\^=]|-USD$/.test(s) && !ETFS.test(s); })
@@ -146,7 +146,7 @@
     $("#ph").innerHTML = (storageOk ? "" : '<div class="down">This browser is not saving data.</div>') +
       '<div class="stats"><div><span>Value</span><b>' + gbp(v.total) + '</b></div><div><span>Today</span><b class="' + tone(v.day) + '">' + gbp(v.day, true) + '</b></div><div><span>Unrealised P&L</span><b class="' + tone(v.pl) + '">' + gbp(v.pl, true) + " <small>" + pc(v.plPct) + "</small></b></div></div>" +
       '<form class="form" id="add"><input name="sym" placeholder="Ticker (BBY.L)" required><input name="qty" type="number" step="any" min="0" placeholder="Shares" required><input name="cost" type="number" step="any" min="0" placeholder="Avg cost/share" required><select name="ccy" aria-label="Price currency"><option>USD</option><option value="GBp">GBp (pence)</option><option value="GBP">GBP</option><option>EUR</option><option>SEK</option></select><select name="bucket" aria-label="Bucket"><option value="core">Core</option><option value="satellite">Satellite</option></select><button>Add / replace</button></form>' +
-      '<div class="form"><label>Or load a Trading 212 history CSV: <input type="file" id="csv" accept=".csv" style="width:auto"></label><button id="exp">Back up</button><label>Restore: <input type="file" id="rest" accept=".json" style="width:auto"></label><span id="msg" class="amb"></span></div>' +
+      '<div class="form"><label>Load Trading 212 history (choose all your CSV files at once): <input type="file" id="csv" accept=".csv" multiple style="width:auto"></label><button id="exp">Back up</button><label>Restore: <input type="file" id="rest" accept=".json" style="width:auto"></label><span id="msg" class="amb"></span></div>' +
       (v.unpriced ? '<div class="amb">' + v.unpriced + " holding(s) have no price in the feed. Type one in the Price box; they are left out of totals until then.</div>" : "") +
       "<table><tr><th>Ticker</th><th>Bucket</th><th>Shares</th><th>Avg cost</th><th>Price</th><th>Day</th><th>Value</th><th>P&L</th><th>P&L %</th><th>Weight</th><th></th></tr>" + v.rows.map(function (r, i) {
         var h = r.h;
@@ -162,9 +162,9 @@
     $$("[data-del]").forEach(function (b) { b.onclick = function () { db.holdings.splice(+b.dataset.del, 1); save(); render(); }; });
     $$("[data-price]").forEach(function (i) { i.onclick = function (e) { e.stopPropagation(); }; i.onchange = function () { db.holdings[+i.dataset.price].price = i.value; save(); render(); }; });
     $("#csv").onchange = function () {
-      var f = this.files[0]; if (!f) return;
-      f.text().then(function (t) {
-        var r = C.fromT212(t);
+      var files = Array.prototype.slice.call(this.files); if (!files.length) return;
+      Promise.all(files.map(function (f) { return f.text(); })).then(function (texts) {
+        var r = C.fromT212(texts);
         if (r.error) { $("#msg").textContent = r.error; return; }
         if (db.holdings.length && !confirm("Replace your current holdings with the " + r.holdings.length + " in this file?")) return;
         var buckets = {}; db.holdings.forEach(function (h) { buckets[h.sym] = h.bucket; });
@@ -213,7 +213,7 @@
     $("#cc").innerHTML = '<div class="pick">' + picks.map(function (x) { return '<button data-pick="' + esc(x) + '"' + (x === s ? ' class="on"' : "") + ">" + esc(label(x)) + "</button>"; }).join("") + '</div><div class="pick"><div class="big">' + (q ? num(q.p) + ' <span class="' + tone(chg(q)) + '">' + pc(chg(q)) + "</span>" : "") + "</div><span></span>" +
       (own ? [["1M", 22], ["3M", 66], ["6M", 126], ["1Y", 253]].map(function (d) { return '<button data-span="' + d[1] + '"' + (d[1] === span ? ' class="on"' : "") + ">" + d[0] + "</button>"; }).join("") : "") + (q ? '<button id="src">' + (own ? "TradingView chart" : "Simple chart") + "</button>" : "") + '</div><div class="chartarea"></div>';
     var box = $("#cc .chartarea");
-    if (own) box.innerHTML = bigChart(q, held ? +held.cost : null);
+    if (own) box.innerHTML = bigChart(q, held && q ? C.costIn(held, q.c, F.quotes) : null);
     else widget(box, "advanced-chart", { symbol: t, interval: "D", theme: "dark", autosize: true, allow_symbol_change: true, timezone: "Europe/London", style: "1" });
     $$("[data-pick]").forEach(function (b) { b.onclick = function () { chartSym = b.dataset.pick; render(); }; });
     $$("[data-span]").forEach(function (b) { b.onclick = function () { span = +b.dataset.span; render(); }; });
@@ -289,8 +289,23 @@
       return '<div data-go="' + esc(x.s) + '"' + (held.indexOf(x.s) >= 0 ? ' class="held"' : "") + ' style="background:rgba(' + (x.d < 0 ? "200,45,45," : "20,150,85,") + k + ')"><b>' + esc(x.s) + "</b><span>" + pc(x.d) + "</span></div>";
     }).join("") + "</div>" : '<div class="msg">Waiting for prices.</div>';
   }
+  var BOND_FUNDS = [["IGLT.L", "UK gilts"], ["IGLS.L", "UK gilts 0-5y"], ["VGOV.L", "UK gilts (Vanguard)"], ["INXG.L", "UK index-linked"], ["SLXX.L", "Sterling corporates"], ["VAGS.L", "Global, GBP hedged"], ["SHY", "US 1-3y"], ["IEF", "US 7-10y"], ["TLT", "US 20y+"], ["TIP", "US inflation-linked"], ["LQD", "US corporates"], ["HYG", "US high yield"]];
+  // Yields move in basis points (0.01%); bond funds move in price, the opposite way to yields.
+  function bonds() {
+    function bp(a, b) { if (a == null || b == null) return "—"; var v = Math.round(100 * (a - b)); return (v > 0 ? "+" : "") + v + "bp"; }
+    var yields = ["^IRX", "^FVX", "^TNX", "^TYX"].map(function (s) {
+      var q = F.quotes[s]; if (!q) return "";
+      var m = q.s.length > 21 ? q.s[q.s.length - 22] : null;
+      return '<tr data-go="' + s + '"><td class="amb">' + label(s).replace(" %", "") + "</td><td>" + q.p.toFixed(2) + "%</td><td>" + bp(q.p, q.pc) + "</td><td>" + bp(q.p, m) + "</td></tr>";
+    }).join("");
+    var funds = BOND_FUNDS.map(function (b) {
+      var q = F.quotes[b[0]]; if (!q) return "";
+      return '<tr data-go="' + b[0] + '"><td class="amb">' + b[1] + ' <span class="dim">' + b[0] + "</span></td><td>" + num(q.p) + '</td><td class="' + tone(chg(q)) + '">' + pc(chg(q)) + '</td><td class="' + tone(q.m) + '">' + pc(q.m) + "</td></tr>";
+    }).join("");
+    return "<table><tr><th>US Treasury yield</th><th>Now</th><th>Day</th><th>1m</th></tr>" + (yields || '<tr><td class="dim">Waiting for prices</td></tr>') + "</table><table><tr><th>Bond fund price</th><th>Last</th><th>Day</th><th>1m</th></tr>" + funds + "</table>";
+  }
   V.mkts = function () {
-    main.innerHTML = panel("HEATMAP", 8, 4, "mh", mapSrc === "funds" ? "one tile per fund, from the feed" : "TradingView", true) + panel("OVERVIEW", 4, 6, "mo", "TradingView", true) + panel("FEED PRICES", 8, 2, "mf", "delayed");
+    main.innerHTML = panel("HEATMAP", 8, 4, "mh", mapSrc === "funds" ? "one tile per fund, from the feed" : "TradingView", true) + panel("OVERVIEW", 4, 3, "mo", "TradingView", true) + panel("FEED PRICES", 8, 2, "mf", "delayed") + panel("BONDS", 4, 3, "mb", "from the feed");
     $("#mh").innerHTML = '<div class="mapbar pick">' + MAPS.map(function (m) { return '<button data-map="' + m[0] + '"' + (m[0] === mapSrc ? ' class="on"' : "") + ">" + esc(m[1]) + "</button>"; }).join("") + "<span></span>" +
       (mapSrc === "funds" ? [["1D", 1], ["1W", 5], ["1M", 22], ["6M", 125]].map(function (d) { return '<button data-md="' + d[1] + '"' + (d[1] === mapDays ? ' class="on"' : "") + ">" + d[0] + "</button>"; }).join("") : "") + '</div><div class="mapbody"></div>';
     var body = $("#mh .mapbody");
@@ -302,6 +317,7 @@
       { name: "Indices", symbols: ["^GSPC", "^NDX", "^DJI", "^FTSE", "^GDAXI"].map(function (s) { return { name: tv(s), displayName: label(s) }; }) },
       { name: "FX", symbols: ["GBPUSD=X", "EURUSD=X", "GBPEUR=X"].map(function (s) { return { name: tv(s), displayName: label(s) }; }) },
       { name: "Commodities & crypto", symbols: ["GC=F", "BZ=F", "CL=F", "BTC-USD"].map(function (s) { return { name: tv(s), displayName: label(s) }; }) }] });
+    $("#mb").innerHTML = bonds();
     $("#mf").innerHTML = quoteTable(Object.keys(NAMES).filter(function (s) { return F.quotes[s]; })); wireRows();
   };
 

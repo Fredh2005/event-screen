@@ -9,6 +9,10 @@
     var q = pair && quotes[pair];
     return q && q.p ? 1 / q.p : null;
   }
+  function costIn(h, ccy, quotes) {
+    var from = gbpPer(h.ccy || ccy, quotes), to = gbpPer(ccy, quotes);
+    return h.cost > 0 && from && to ? h.cost * from / to : null;
+  }
   /* holdings: {sym, qty, cost (per share, quoted units), ccy, price (manual), bucket}
      Value and P&L are at today's FX rate: currency gains since purchase are not included. */
   function value(holdings, quotes) {
@@ -19,7 +23,9 @@
       var r = { h: h, ccy: ccy, px: px, live: !!q, val: null, pl: null, plPct: null, day: null };
       if (px == null || fx == null) { unpriced++; return r; }
       r.val = px * h.qty * fx; total += r.val;
-      if (h.cost > 0) { r.pl = (px - h.cost) * h.qty * fx; r.plPct = 100 * (px / h.cost - 1); cost += h.cost * h.qty * fx; }
+      // The cost may be in pounds while the quote is in pence: put it in the quote's units.
+      var paid = costIn(h, ccy, quotes);
+      if (paid > 0) { r.paid = paid; r.pl = (px - paid) * h.qty * fx; r.plPct = 100 * (px / paid - 1); cost += paid * h.qty * fx; }
       if (q) { r.day = (q.p - q.pc) * h.qty * fx; day += r.day; }
       return r;
     });
@@ -41,24 +47,35 @@
     if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
     return rows.filter(function (r) { return r.length > 1; });
   }
-  // What is still held after all buys and sells in a Trading 212 export, at average cost.
-  function fromT212(text) {
-    var rows = csvRows(text); if (!rows.length) return { error: "Empty file." };
-    var head = rows.shift().map(function (h) { return h.trim().toLowerCase(); });
-    var A = head.indexOf("action"), T = head.indexOf("time"), K = head.indexOf("ticker"), Q = head.indexOf("no. of shares"),
-      P = head.indexOf("price / share"), C = head.indexOf("currency (price / share)");
-    if ([A, T, K, Q, P, C].some(function (x) { return x < 0; })) return { error: "Not a Trading 212 history export." };
+  // What is still held after all buys and sells, at average cost. Trading 212 caps each export
+  // at a year, so this takes several files; a trade that appears in two is counted once.
+  function fromT212(files) {
+    var seen = {}, trades = [], bad = false;
+    [].concat(files).forEach(function (text) {
+      var rows = csvRows(text); if (!rows.length) { bad = true; return; }
+      var head = rows.shift().map(function (h) { return h.trim().toLowerCase(); });
+      var A = head.indexOf("action"), T = head.indexOf("time"), K = head.indexOf("ticker"), Q = head.indexOf("no. of shares"),
+        P = head.indexOf("price / share"), C = head.indexOf("currency (price / share)"), I = head.indexOf("id");
+      if ([A, T, K, Q, P, C].some(function (x) { return x < 0; })) { bad = true; return; }
+      rows.forEach(function (r) {
+        var id = I >= 0 && r[I] ? r[I] : [r[A], r[T], r[K], r[Q], r[P]].join("|");
+        if (seen[id]) return; seen[id] = 1;
+        trades.push({ act: r[A].toLowerCase(), time: r[T], t: r[K], q: parseFloat(r[Q]), p: parseFloat(r[P]), c: r[C] });
+      });
+    });
+    if (bad) return { error: "That is not a Trading 212 history export." };
     var pos = {};
-    rows.sort(function (a, b) { return a[T] < b[T] ? -1 : a[T] > b[T] ? 1 : 0; }).forEach(function (r) {
-      var act = r[A].toLowerCase(), buy = / buy$/.test(act), sell = / sell$/.test(act), q = parseFloat(r[Q]), p = parseFloat(r[P]);
+    trades.sort(function (a, b) { return a.time < b.time ? -1 : a.time > b.time ? 1 : 0; }).forEach(function (r) {
+      var buy = / buy$/.test(r.act), sell = / sell$/.test(r.act), q = r.q, p = r.p;
       if ((!buy && !sell) || !(q > 0) || !(p > 0)) return;
-      var ccy = r[C] === "GBX" ? "GBp" : r[C], key = r[K] + "|" + ccy, x = pos[key] || (pos[key] = { t: r[K], ccy: ccy, qty: 0, spent: 0 });
+      var ccy = r.c === "GBX" ? "GBp" : r.c, london = ccy === "GBp" || ccy === "GBP", key = r.t + "|" + (london ? "L" : ccy);
+      var x = pos[key] || (pos[key] = { t: r.t, ccy: ccy, london: london, qty: 0, spent: 0 });
+      if (ccy !== x.ccy) p *= ccy === "GBP" ? 100 : 0.01;
       if (buy) { x.qty += q; x.spent += q * p; }
       else { var take = Math.min(q, x.qty); if (x.qty) x.spent -= x.spent * take / x.qty; x.qty -= take; }
     });
     return { holdings: Object.keys(pos).map(function (k) { return pos[k]; }).filter(function (x) { return x.qty > 1e-6; }).map(function (x) {
-      var london = x.ccy === "GBp" || x.ccy === "GBP";
-      return { sym: london ? x.t.replace(/\.$/, "") + ".L" : x.t, qty: +x.qty.toFixed(6), cost: +(x.spent / x.qty).toFixed(4), ccy: x.ccy, price: "", bucket: "satellite" };
+      return { sym: x.london ? x.t.replace(/\.$/, "") + ".L" : x.t, qty: +x.qty.toFixed(6), cost: +(x.spent / x.qty).toFixed(4), ccy: x.ccy, price: "", bucket: "satellite" };
     }) };
   }
   // Measures from daily closes. Returns are price only, in the share's own currency.
@@ -81,6 +98,6 @@
     if (!(pe > 0 && exit > 0 && years > 0)) return null;
     return 100 * (Math.pow(pe * Math.pow(1 + need / 100, years) / exit, 1 / years) - 1);
   }
-  var api = { ret: ret, stats: stats, implied: implied, gbpPer: gbpPer, value: value, fromT212: fromT212 };
+  var api = { costIn: costIn, ret: ret, stats: stats, implied: implied, gbpPer: gbpPer, value: value, fromT212: fromT212 };
   if (typeof module !== "undefined") module.exports = api; else root.Core = api;
 })(this);

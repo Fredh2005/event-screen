@@ -357,7 +357,7 @@
   V.help = function () {
     main.innerHTML = panel("COMMANDS", 6, 6, "hl") + panel("PUT IT IN YOUR DOCK", 6, 6, "hd");
     $("#hl").innerHTML = "<table>" + [["NVDA, BBY.L …", "Research any ticker (London ends .L)"], ["ADD NVDA", "Add to watchlist"], ["HOME or 1", "Overview"], ["PORT or 2", "Portfolio"], ["RESEARCH or 3", "Research: numbers, what is priced in, your view"], ["NEWS or 4", "Headlines"], ["NEWS OIL", "Search headlines"], ["MKTS or 5", "Heatmap and markets"], ["CAL or 6", "Economic calendar and your catalysts"], ["R", "Check for new data"], ["/", "Jump to the command line"]].map(function (r) { return '<tr><td class="amb">' + r[0] + '</td><td style="text-align:left">' + r[1] + "</td></tr>"; }).join("") + "</table>";
-    $("#hd").innerHTML = "<p><b>Safari:</b> open this page, then File → Add to Dock.</p><p><b>Chrome:</b> the install icon in the address bar, or ⋮ → Cast, save and share → Install.</p><p>Add it first, then enter your portfolio inside the Dock app. The app and the browser may keep separate storage.</p><p class='dim'>CNBC headlines and feed prices are rebuilt by GitHub and can lag by 15 minutes to an hour or more. TradingView panels update on their own; some exchanges are delayed and some symbols are not available in free widgets. Check Trading 212 before you trade.</p>";
+    $("#hd").innerHTML = "<p><b>Safari:</b> open this page, then File → Add to Dock.</p><p><b>Chrome:</b> the install icon in the address bar, or ⋮ → Cast, save and share → Install.</p><p>Add it first, then enter your portfolio inside the Dock app. The app and the browser may keep separate storage.</p><p class='dim'>CNBC headlines and feed prices are rebuilt by GitHub about every 10 minutes. The age at the top shows if that has stopped. TradingView panels update on their own; some exchanges are delayed and some symbols are not available in free widgets. Check Trading 212 before you trade.</p>";
   };
 
   // ------------------------------------------------------ chrome + data
@@ -424,6 +424,8 @@
   });
   view = V[location.hash.slice(1)] ? location.hash.slice(1) : "home";
   render(); tick(); load();
-  setInterval(tick, 1000); setInterval(load, 300000);
+  setInterval(tick, 1000); setInterval(load, 120000);
+  // A phone pauses timers in the background, so reload on return.
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) load(); });
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function () {});
 })();

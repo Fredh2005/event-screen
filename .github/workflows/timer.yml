@@ -1,0 +1,38 @@
+name: Terminal timer
+
+# GitHub's cron skips and delays runs, so this job starts the build itself every
+# 10 minutes, then hands over to a fresh copy of itself before the 6-hour job
+# limit. The cron below only restarts the chain if it ever breaks.
+# To stop it: Actions > Terminal timer > Disable workflow, then cancel the run.
+on:
+  schedule:
+    - cron: "41 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/timer.yml"]
+
+permissions:
+  actions: write
+
+concurrency:
+  group: timer
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Start a build every 10 minutes
+        run: |
+          for i in $(seq 1 33); do
+            gh workflow run build.yml --ref main || echo "::warning::could not start a build"
+            sleep 600
+          done
+
+      - name: Hand over to the next timer
+        run: gh workflow run timer.yml --ref main

@@ -30,7 +30,7 @@ jobs:
       - name: Start a build every 10 minutes
         run: |
           for i in $(seq 1 33); do
-            gh workflow run build.yml --ref main || echo "::warning::could not start a build"
+            gh workflow run screen.yml --ref main || echo "::warning::could not start a build"
             sleep 600
           done
 
